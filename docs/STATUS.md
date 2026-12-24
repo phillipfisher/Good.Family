@@ -1,6 +1,6 @@
 # Implementation status
 
-Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
+Version 0.1.0-preview.1, 24 December 2026. No public release or published package; one build was uploaded to TestFlight.
 
 | Phase | State |
 |---|---|
@@ -40,9 +40,10 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **iOS simulator (iOS 27.2, ad-hoc signed), 24 Dec 2026:** Sample A, Sample B and Good Family were installed as separate apps in that order. All three used one App Group store with the same Player, also after a relaunch and after Good Family was removed. CI repeats this in the Good.Frame repository, but a simulator timeout ends that check without an error, so read its log before counting it as a pass. The check launches the apps and reads the store; nobody has used the iOS screens by hand.
 
+**TestFlight, 24 Dec 2026:** the action built and signed 0.1.0 (1.2) with the App Group, and App Store Connect accepted the upload. Nobody has recorded a run on a real iPhone yet.
+
 ## Not verified
 
-- The TestFlight action. It is adapted from GoodPixel; its version and profile checks were tried with made-up data, but signing and upload have not run.
 - Any physical phone or tablet, iPad layouts, signed iOS builds, or an App Group with a real provisioning profile.
 - By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.
