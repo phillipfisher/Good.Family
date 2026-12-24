@@ -1,4 +1,8 @@
-# Client integration contract (v1 design)
+# Client integration contract (v1)
+
+Implemented in `Good.Family.Client`. The game side is `IGameProfileHost`; the session is `FamilyClient`. Good.Frame wires both up, so a game normally touches only Good.Frame's `IGoodGame`; see its [quick start](https://github.com/phillipfisher/Good.Frame/blob/main/docs/QUICKSTART.md). The text below is the design the implementation follows; where a name differs, the code is authoritative.
+
+Compatibility: the store records the schema version and the oldest client schema that may write to it. A client that is too old, or a store that is too new or damaged, reports an error and changes nothing.
 
 Good.Family owns the public Good.Family.Client NuGet API; Good.Frame must consume this API and never access its database directly. Exact C# signatures to be agreed in phase 1 and committed alongside API tests; names below communicate intent rather than impose unimplemented signatures.
 

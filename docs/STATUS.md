@@ -1,13 +1,56 @@
 # Implementation status
 
-- [x] Requirements and architecture handoff prepared.
-- [ ] Phase 1 — scaffold, contracts and build/test baseline.
-- [ ] Phase 2 — actual shared storage vertical slice.
-- [ ] Phase 3 — profiles, avatars, PINs and locking.
-- [ ] Phase 4 — catalog and game access.
-- [ ] Phase 5 — time limits and extensions.
-- [ ] Phase 6 — backups.
-- [ ] Phase 7 — reusable UI and framework packaging.
-- [ ] Phase 8 — production validation.
+Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 
-No source implementation, final avatar artwork, signed apps, package publications or platform test results exist in this initial handoff. Track commits/tests, unresolved risks, supported combinations and verified evidence here.
+| Phase | State |
+|---|---|
+| 1 Scaffold and contracts | Done |
+| 2 Shared storage slice | Done on Android emulator and Windows. iOS: see below |
+| 3 Profiles, avatars, PINs, locking | Done |
+| 4 Catalog and access | Done |
+| 5 Time limits and extensions | Done |
+| 6 Backups | Done |
+| 7 Reusable UI and packages | Done |
+| 8 Production validation | Open: signed devices, store signing, accessibility review |
+
+## Evidence
+
+Automated: rules, storage (concurrent first launch, damaged/newer/foreign databases, atomic restore), Android protocol, and the client session engine with simulated time. CI runs them on every pull request.
+
+**Android emulator (x64, debug signing key), three separately installed apps, 24 Dec 2026**
+
+| Scenario | Result |
+|---|---|
+| Game installed first plays standalone; saves survive a relaunch | Pass |
+| Good Family installed later: permission granted, same Player adopted, save kept | Pass |
+| Second game sees the same Player with its own save | Pass |
+| Add profile, avatar, PIN, custom limit, blocked game; visible in both games | Pass |
+| Wrong PIN delays the next try; right PIN starts | Pass |
+| Low-time notice, then the session ends with the save kept | Pass |
+| Earned avatar frame, equip, shown in the picker | Pass |
+| Upgrade of the app and a game in place | Pass |
+| Good Family process killed during play: game stays shared, does not fall back | Pass |
+| Game signed with another key is refused with an explanation | Pass |
+| Good Family uninstalled: games continue with the family Player's save | Pass |
+| Reinstall, and restore of a backup with photo: saves reconnect | Pass |
+| Trimmed Release build of the app: restore, export, catalog refresh | Pass |
+
+**Windows 11 (x64, unpackaged):** three processes shared one store, and a save made by closing the window was kept. This used the development store override, not the default `%LOCALAPPDATA%\\GoodGames\\GoodFamily` folder.
+
+**iOS:** result pending. See the iOS job in CI.
+
+## Not verified
+
+- Any physical phone or tablet, iPad layouts, signed iOS builds, or an App Group with a real provisioning profile.
+- By hand on a device: extra time with the Family PIN, auto-lock delays, archive and delete, and "replace" restore. Their rules have automated tests.
+- Windows default folder with several real users, Windows on Arm.
+- Screen readers, large text, dark mode and landscape. Labels exist, but nobody has listened to them yet.
+
+## Known limits
+
+- **Android signing.** Good Family and every game must be signed with the same key. With Play App Signing each app gets its own key unless the same one is chosen at enrolment, so decide this before the first Play upload.
+- **Windows packaging.** Apps must be unpackaged. An MSIX package has a private LocalAppData, so the client refuses it with an explanation instead of showing an empty family.
+- **Moving to a new iPhone.** The family store is not in iCloud backups. A game's saves are, keyed by profile ID. Restore a Good Family backup on the new phone before playing, or a new Player will not match the old saves.
+- After a crash up to two seconds of play may not be counted.
+- Good Family's own screens are English only. The screens shown inside games take localized text through `FamilyStrings`.
+- On Android the status bar icons are too light on some full-screen dialogs.

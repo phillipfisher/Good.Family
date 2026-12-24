@@ -17,6 +17,18 @@ Good Family is the optional, offline-first family administration app for the Goo
 
 ## Status
 
-Initial implementation specification; application and packages have not yet been implemented or tested. Build the production vertical slice with Good.Frame before claiming platform support.
+Preview, version 0.1.0-preview.1. The app and packages are implemented and tested on an Android emulator and on Windows. No app or package has been published. [docs/STATUS.md](docs/STATUS.md) lists the evidence and everything that is not verified yet.
+
+## Build
+
+Needs the .NET SDK from `global.json` and `dotnet workload install maui`.
+
+```bash
+dotnet test --project tests/Good.Family.Core.Tests      # also .Storage.Tests and .Client.Tests
+bash eng/pack.sh                                         # Good.Family.* packages into artifacts/packages
+dotnet build src/Good.Family.App -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+```
+
+Games should use [Good.Frame](https://github.com/phillipfisher/Good.Frame) rather than Good.Family.Client directly.
 
 Good Family manages convenience-based household restrictions, not a hardened security boundary. PINs and portable backups are intentionally readable. There is no online account, telemetry, advertising, purchase, subscription or cross-device synchronization.
