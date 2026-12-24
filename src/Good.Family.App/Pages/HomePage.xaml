@@ -16,10 +16,10 @@
             <VerticalStackLayout x:Name="Members" Spacing="10" />
             <Button AutomationId="add-member" Clicked="OnAdd" Style="{StaticResource FamilyPrimary}" Text="Add family member" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
-                <Button AutomationId="family-pin-page" Clicked="OnFamilyPin" Style="{StaticResource FamilySecondary}" Text="Family PIN" />
-                <Button Grid.Column="1" AutomationId="backup-page" Clicked="OnBackup" Style="{StaticResource FamilySecondary}" Text="Backup &amp; Restore" />
-                <Button Grid.Row="1" AutomationId="archived-page" Clicked="OnArchived" Style="{StaticResource FamilySecondary}" Text="Archived" />
-                <Button Grid.Row="1" Grid.Column="1" AutomationId="catalog-page" Clicked="OnCatalog" Style="{StaticResource FamilySecondary}" Text="Game Catalog" />
+                <Button AutomationId="family-pin-page" Clicked="OnFamilyPin" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Family PIN" />
+                <Button Grid.Column="1" AutomationId="backup-page" Clicked="OnBackup" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Backup &amp; Restore" />
+                <Button Grid.Row="1" AutomationId="archived-page" Clicked="OnArchived" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Archived" />
+                <Button Grid.Row="1" Grid.Column="1" AutomationId="catalog-page" Clicked="OnCatalog" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Game Catalog" />
             </Grid>
         </VerticalStackLayout>
     </ScrollView>

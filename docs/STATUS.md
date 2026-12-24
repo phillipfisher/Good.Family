@@ -5,7 +5,7 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 | Phase | State |
 |---|---|
 | 1 Scaffold and contracts | Done |
-| 2 Shared storage slice | Done on Android emulator and Windows. iOS: see below |
+| 2 Shared storage slice | Done on Android emulator and Windows. Done on the iOS simulator |
 | 3 Profiles, avatars, PINs, locking | Done |
 | 4 Catalog and access | Done |
 | 5 Time limits and extensions | Done |
@@ -38,7 +38,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **Windows 11 (x64, unpackaged):** three processes shared one store, and a save made by closing the window was kept. This used the development store override, not the default `%LOCALAPPDATA%\\GoodGames\\GoodFamily` folder.
 
-**iOS:** result pending. See the iOS job in CI.
+**iOS simulator (iOS 27.2, ad-hoc signed), 24 Dec 2026:** Sample A, Sample B and Good Family were installed as separate apps in that order. All three used one App Group store with the same Player, also after a relaunch and after Good Family was removed. CI repeats this in the Good.Frame repository. The check launches the apps and reads the store; nobody has used the iOS screens by hand.
 
 ## Not verified
 
