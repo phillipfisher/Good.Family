@@ -59,10 +59,18 @@ jobs:
         with:
           workloads: maui-ios maui-android
       - run: dotnet build src/Good.Family.App -f net11.0-ios -c Debug -p:RuntimeIdentifier=iossimulator-arm64
+      - name: Keep the app even if the simulator misbehaves
+        run: mkdir -p artifacts/app && ditto -c -k --keepParent "$(find src/Good.Family.App/bin/Debug -name '*.app' -path '*iossimulator*' | head -1)" artifacts/app/GoodFamily-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: good-family-ios-simulator
+          path: artifacts/app/*.zip
+          if-no-files-found: error
       - name: Install, launch and photograph
+        timeout-minutes: 14
         run: bash eng/ios-smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: good-family-ios-simulator
-          path: artifacts/ios/*
+          name: ios-screenshots
+          path: artifacts/ios/*.png
