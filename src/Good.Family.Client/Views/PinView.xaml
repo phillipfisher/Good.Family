@@ -26,6 +26,7 @@
                 IsTextPredictionEnabled="False"
                 Keyboard="Numeric"
                 MaxLength="64"
+                PlaceholderColor="{DynamicResource FamilyMuted}"
                 ReturnType="Done"
                 TextColor="{DynamicResource FamilyText}" />
             <Label x:Name="ErrorLabel" MinimumHeightRequest="24" Style="{StaticResource FamilyError}" />

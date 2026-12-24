@@ -20,7 +20,7 @@ public partial class AvatarPickerPage : ContentPage
             var selected = current.Kind == AvatarKind.Illustration && current.AssetId == avatar.Id;
             var picture = new AvatarView { Size = 96 };
             _ = picture.ShowAsync(new AvatarRef(AvatarKind.Illustration, avatar.Id), () => Task.FromResult<byte[]?>(null));
-            var button = new Button { BackgroundColor = Colors.Transparent, CornerRadius = 48, BorderWidth = selected ? 4 : 0, AutomationId = "avatar-" + avatar.Id };
+            var button = new Button { Padding = 0, WidthRequest = 96, HeightRequest = 96, BackgroundColor = Colors.Transparent, CornerRadius = 48, BorderWidth = selected ? 4 : 0, AutomationId = "avatar-" + avatar.Id };
             button.SetDynamicResource(Button.BorderColorProperty, "FamilyAccent");
             SemanticProperties.SetDescription(button, selected ? $"{avatar.Name}, selected" : avatar.Name);
             button.Clicked += async (_, _) =>
