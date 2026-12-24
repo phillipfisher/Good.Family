@@ -42,6 +42,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 ## Not verified
 
+- The TestFlight action. It is adapted from GoodPixel; its version and profile checks were tried with made-up data, but signing and upload have not run.
 - Any physical phone or tablet, iPad layouts, signed iOS builds, or an App Group with a real provisioning profile.
 - By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.

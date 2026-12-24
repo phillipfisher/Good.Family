@@ -31,4 +31,8 @@ dotnet build src/Good.Family.App -f net11.0-ios -p:RuntimeIdentifier=iossimulato
 
 Games should use [Good.Frame](https://github.com/phillipfisher/Good.Frame) rather than Good.Family.Client directly.
 
+## TestFlight
+
+The **iOS TestFlight** action signs the app and uploads it to App Store Connect. It runs only when started by hand from `main` with the confirmation box ticked. It needs an App Store Connect app record for `com.phillipfisher.goodfamily`, and a provisioning profile that includes the App Group `group.com.phillipfisher.goodgames`. The repository secrets have the same names as in GoodPixel.
+
 Good Family manages convenience-based household restrictions, not a hardened security boundary. PINs and portable backups are intentionally readable. There is no online account, telemetry, advertising, purchase, subscription or cross-device synchronization.
