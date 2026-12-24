@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Good.Family.Client.Views.PickerView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,28" MaximumWidthRequest="900" Spacing="18">
+            <Label x:Name="TitleLabel" Style="{StaticResource FamilyTitle}" />
+            <Label x:Name="NoticeLabel" IsVisible="False" Style="{StaticResource FamilyBody}" />
+            <FlexLayout x:Name="Cards" AlignItems="Stretch" JustifyContent="Center" Wrap="Wrap" />
+            <Label x:Name="NobodyLabel" IsVisible="False" Style="{StaticResource FamilyBody}" />
+            <Button x:Name="FamilyButton" HorizontalOptions="Center" Style="{StaticResource FamilySecondary}" />
+            <Label x:Name="MissingLabel" IsVisible="False" Style="{StaticResource FamilyNote}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Good.Family.Client.Views.NoticeView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="28" MaximumWidthRequest="480" Spacing="16" VerticalOptions="Center">
+            <Label x:Name="TitleLabel" Style="{StaticResource FamilyTitle}" FontSize="24" />
+            <Label x:Name="BodyLabel" Style="{StaticResource FamilyBody}" />
+            <VerticalStackLayout x:Name="Actions" Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

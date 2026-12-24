@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Good.Family.Client.Views.TimeWarningView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <Border Margin="12" Padding="16,8" MaximumWidthRequest="520" Style="{StaticResource FamilyCard}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label x:Name="MessageLabel" HorizontalTextAlignment="Start" Style="{StaticResource FamilyBody}" VerticalOptions="Center" />
+            <Button x:Name="DismissButton" Grid.Column="1" Style="{StaticResource FamilySecondary}" />
+        </Grid>
+    </Border>
+</ContentView>
