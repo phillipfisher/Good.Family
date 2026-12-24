@@ -15,7 +15,7 @@ Version 0.1.0-preview.1, 24 December 2026. Nothing is published.
 
 ## Evidence
 
-Automated: rules, storage (concurrent first launch, damaged/newer/foreign databases, atomic restore), Android protocol, and the client session engine with simulated time. CI runs them on every pull request.
+Automated: rules, storage (concurrent first launch, damaged/newer/foreign databases, atomic restore), Android protocol, and the client session engine with simulated time. CI runs them on every push to main.
 
 **Android emulator (x64, debug signing key), three separately installed apps, 24 Dec 2026**
 
@@ -38,7 +38,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **Windows 11 (x64, unpackaged):** three processes shared one store, and a save made by closing the window was kept. This used the development store override, not the default `%LOCALAPPDATA%\\GoodGames\\GoodFamily` folder.
 
-**iOS simulator (iOS 27.2, ad-hoc signed), 24 Dec 2026:** Sample A, Sample B and Good Family were installed as separate apps in that order. All three used one App Group store with the same Player, also after a relaunch and after Good Family was removed. CI repeats this in the Good.Frame repository. The check launches the apps and reads the store; nobody has used the iOS screens by hand.
+**iOS simulator (iOS 27.2, ad-hoc signed), 24 Dec 2026:** Sample A, Sample B and Good Family were installed as separate apps in that order. All three used one App Group store with the same Player, also after a relaunch and after Good Family was removed. CI repeats this in the Good.Frame repository, but a simulator timeout ends that check without an error, so read its log before counting it as a pass. The check launches the apps and reads the store; nobody has used the iOS screens by hand.
 
 ## Not verified
 
