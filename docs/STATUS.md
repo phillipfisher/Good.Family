@@ -33,6 +33,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 | Game signed with another key is refused with an explanation | Pass |
 | Good Family uninstalled: games continue with the family Player's save | Pass |
 | Reinstall, and restore of a backup with photo: saves reconnect | Pass |
+| Extra time with the Family PIN; archive and restore of a profile; dark mode, also when switched live | Pass |
 | Trimmed Release build of the app: restore, export, catalog refresh | Pass |
 
 **Windows 11 (x64, unpackaged):** three processes shared one store, and a save made by closing the window was kept. This used the development store override, not the default `%LOCALAPPDATA%\\GoodGames\\GoodFamily` folder.
@@ -42,9 +43,9 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 ## Not verified
 
 - Any physical phone or tablet, iPad layouts, signed iOS builds, or an App Group with a real provisioning profile.
-- By hand on a device: extra time with the Family PIN, auto-lock delays, archive and delete, and "replace" restore. Their rules have automated tests.
+- By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.
-- Screen readers, large text, dark mode and landscape. Labels exist, but nobody has listened to them yet.
+- Screen readers, large text and landscape. Labels exist, but nobody has listened to them yet.
 
 ## Known limits
 
@@ -53,4 +54,4 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 - **Moving to a new iPhone.** The family store is not in iCloud backups. A game's saves are, keyed by profile ID. Restore a Good Family backup on the new phone before playing, or a new Player will not match the old saves.
 - After a crash up to two seconds of play may not be counted.
 - Good Family's own screens are English only. The screens shown inside games take localized text through `FamilyStrings`.
-- On Android the status bar icons are too light on some full-screen dialogs.
+- On Android the status bar icons can be too light on full-screen dialogs in light mode.

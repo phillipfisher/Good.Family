@@ -5,6 +5,9 @@ public sealed record FamilyPalette(Color Background, Color Surface, Color Text, 
 /// <summary>Colors, font and corner radius of the shared screens. Behavior stays the same in every theme.</summary>
 public sealed record FamilyTheme(FamilyPalette Light, FamilyPalette Dark)
 {
+    // MAUI keeps only a weak reference to this handler, so without the field it would be collected and stop working.
+    private EventHandler<AppThemeChangedEventArgs>? _follow;
+
     public string? FontFamily { get; init; }
 
     public double CornerRadius { get; init; } = 18;
@@ -22,7 +25,8 @@ public sealed record FamilyTheme(FamilyPalette Light, FamilyPalette Dark)
     {
         ArgumentNullException.ThrowIfNull(application);
         Publish(application.Resources, application.RequestedTheme);
-        application.RequestedThemeChanged += (_, e) => Publish(application.Resources, e.RequestedTheme);
+        _follow = (_, e) => Publish(application.Resources, e.RequestedTheme);
+        application.RequestedThemeChanged += _follow;
     }
 
     internal void Publish(ResourceDictionary target, AppTheme theme)
