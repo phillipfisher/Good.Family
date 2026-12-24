@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Good.Family.Client.Views.ExtendTimeView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="24" MaximumWidthRequest="480" Spacing="14" VerticalOptions="Center">
+            <Label x:Name="TitleLabel" Style="{StaticResource FamilyTitle}" FontSize="22" />
+            <FlexLayout x:Name="Choices" JustifyContent="Center" Wrap="Wrap" />
+            <Label x:Name="ExplanationLabel" Style="{StaticResource FamilyNote}" />
+            <Entry
+                x:Name="PinEntry"
+                AutomationId="family-pin"
+                BackgroundColor="{DynamicResource FamilySurface}"
+                FontSize="22"
+                HorizontalTextAlignment="Center"
+                IsPassword="True"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                Keyboard="Numeric"
+                MaxLength="64"
+                PlaceholderColor="{DynamicResource FamilyMuted}"
+                ReturnType="Done"
+                TextColor="{DynamicResource FamilyText}" />
+            <Label x:Name="ErrorLabel" MinimumHeightRequest="24" Style="{StaticResource FamilyError}" />
+            <Button x:Name="SubmitButton" AutomationId="submit-extension" Style="{StaticResource FamilyPrimary}" />
+            <Button x:Name="BackButton" Style="{StaticResource FamilySecondary}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

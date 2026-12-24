@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Family.App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="560" Spacing="14">
+            <Label Style="{StaticResource Heading}" Text="When a game starts" />
+            <RadioButton x:Name="Remember" CheckedChanged="OnChanged" Content="Continue with that game's last player" GroupName="startup" />
+            <RadioButton x:Name="AlwaysAsk" AutomationId="always-ask" Content="Always ask who's playing" GroupName="startup" />
+            <Label Margin="0,16,0,0" Style="{StaticResource Heading}" Text="About" />
+            <Label x:Name="VersionLabel" />
+            <Label Style="{StaticResource Hint}" Text="Good games. No ads. No strings attached. Everything stays on this device. The only download is the public list of Good Games." />
+            <Label Style="{StaticResource Hint}" Text="Good Family helps with household agreements. It is not a security product: anyone who can open this app can change these settings." />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

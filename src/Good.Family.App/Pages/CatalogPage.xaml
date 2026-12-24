@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Family.App.Pages.CatalogPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Game Catalog">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="640" Spacing="12">
+            <Label Style="{StaticResource Hint}" Text="Every Good Games title, whether or not it is on this device. New games are allowed until you turn them off for a profile." />
+            <Label x:Name="StatusLabel" Style="{StaticResource Hint}" />
+            <Label x:Name="ErrorLabel" FontSize="14" IsVisible="False" TextColor="{DynamicResource FamilyDanger}" />
+            <Button x:Name="RefreshButton" AutomationId="refresh-catalog" Clicked="OnRefresh" HorizontalOptions="Start" Style="{StaticResource FamilySecondary}" Text="Check now" />
+            <VerticalStackLayout x:Name="Items" Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

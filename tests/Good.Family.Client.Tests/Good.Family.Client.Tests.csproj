@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodFamilyLibTfm)</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Condition="$([MSBuild]::IsOSPlatform('linux'))" />
+    <Using Include="Xunit" />
+    <!-- The app itself cannot be referenced from a test project; its photo code has no other dependencies. -->
+    <Compile Include="..\..\src\Good.Family.App\Services\PhotoNormalizer.cs" Link="PhotoNormalizer.cs" />
+    <ProjectReference Include="..\..\src\Good.Family.Client\Good.Family.Client.csproj" />
+  </ItemGroup>
+</Project>

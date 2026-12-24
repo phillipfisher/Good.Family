@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Family.App.Pages.ArchivedPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Archived">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="640" Spacing="12">
+            <Label x:Name="EmptyLabel" Style="{StaticResource Hint}" Text="Archived profiles appear here. Their settings and saved games are kept." />
+            <VerticalStackLayout x:Name="Items" Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

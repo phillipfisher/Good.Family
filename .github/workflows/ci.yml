@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-android
+      - run: dotnet test --project tests/Good.Family.Core.Tests
+      - run: dotnet test --project tests/Good.Family.Storage.Tests
+      - run: dotnet test --project tests/Good.Family.Client.Tests
+
+  windows:
+    name: Packages, Windows and Android
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui
+      # Only Windows can build every target framework, so the packages come from here. Nothing is published.
+      - shell: bash
+        run: bash eng/pack.sh
+      - run: dotnet build src/Good.Family.App -c Release
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: good-family-packages
+          path: artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+  ios:
+    name: iOS simulator
+    # Xcode 27 is a separate hosted image, as in GoodPixel.
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-ios maui-android
+      - run: dotnet build src/Good.Family.App -f net11.0-ios -c Debug -p:RuntimeIdentifier=iossimulator-arm64
+      - name: Keep the app even if the simulator misbehaves
+        run: mkdir -p artifacts/app && ditto -c -k --keepParent "$(find src/Good.Family.App/bin/Debug -name '*.app' -path '*iossimulator*' | head -1)" artifacts/app/GoodFamily-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: good-family-ios-simulator
+          path: artifacts/app/*.zip
+          if-no-files-found: error
+      - name: Install, launch and photograph
+        timeout-minutes: 25
+        run: bash eng/ios-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: artifacts/ios/*.png

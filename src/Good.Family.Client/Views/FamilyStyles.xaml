@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+    x:Class="Good.Family.Client.Views.FamilyStyles"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Style x:Key="FamilyTitle" TargetType="Label">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontFamily" Value="{DynamicResource FamilyFont}" />
+        <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level1" />
+    </Style>
+    <Style x:Key="FamilyBody" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontFamily" Value="{DynamicResource FamilyFont}" />
+        <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="FamilyNote" TargetType="Label" BasedOn="{StaticResource FamilyBody}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{DynamicResource FamilyMuted}" />
+    </Style>
+    <Style x:Key="FamilyError" TargetType="Label" BasedOn="{StaticResource FamilyBody}">
+        <Setter Property="TextColor" Value="{DynamicResource FamilyDanger}" />
+    </Style>
+    <Style x:Key="FamilyPrimary" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{DynamicResource FamilyAccent}" />
+        <Setter Property="TextColor" Value="{DynamicResource FamilyOnAccent}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FamilyFont}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="CornerRadius" Value="{DynamicResource FamilyCorner}" />
+        <Setter Property="MinimumHeightRequest" Value="50" />
+        <Setter Property="Padding" Value="22,10" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    <Style x:Key="FamilySecondary" TargetType="Button" BasedOn="{StaticResource FamilyPrimary}">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource FamilyAccent}" />
+        <Setter Property="BorderColor" Value="{DynamicResource FamilyOutline}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+    <Style x:Key="FamilyCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource FamilySurface}" />
+        <Setter Property="Stroke" Value="{DynamicResource FamilyOutline}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Family.App.Pages.AvatarPickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Grid RowDefinitions="Auto,*">
+        <Grid Padding="8,6" ColumnDefinitions="Auto,*,Auto">
+            <Button Clicked="OnCancel" Style="{StaticResource Link}" Text="Cancel" />
+            <Label Grid.Column="1" FontAttributes="Bold" HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1" Text="Choose an avatar" VerticalOptions="Center" />
+            <Button Grid.Column="2" AutomationId="import-photo" Clicked="OnPhoto" Style="{StaticResource Link}" Text="Use a photo" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="12" MaximumWidthRequest="760" Spacing="10">
+                <Label HorizontalTextAlignment="Center" Style="{StaticResource Hint}" Text="Photos stay on this device and in backups you make yourself." />
+                <FlexLayout x:Name="Gallery" JustifyContent="Center" Wrap="Wrap" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

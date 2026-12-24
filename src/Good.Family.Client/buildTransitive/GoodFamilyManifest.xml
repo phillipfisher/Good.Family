@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="com.phillipfisher.goodfamily.permission.ACCESS_FAMILY" />
+  <queries>
+    <package android:name="com.phillipfisher.goodfamily" />
+    <provider android:authorities="com.phillipfisher.goodfamily.provider" />
+  </queries>
+</manifest>
