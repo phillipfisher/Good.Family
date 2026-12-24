@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="Good.Family.App.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Good.Family.Client.Views;assembly=Good.Family.Client">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <views:FamilyStyles />
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{DynamicResource FamilyBackground}" />
+            </Style>
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{DynamicResource FamilyBackground}" />
+                <Setter Property="BarTextColor" Value="{DynamicResource FamilyText}" />
+            </Style>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+            <Style x:Key="Heading" TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
+            </Style>
+            <Style x:Key="Hint" TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyMuted}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+            <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource FamilySecondary}">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyDanger}" />
+            </Style>
+            <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource FamilySecondary}">
+                <Setter Property="BorderWidth" Value="0" />
+                <Setter Property="Padding" Value="10,6" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+                <Setter Property="PlaceholderColor" Value="{DynamicResource FamilyMuted}" />
+                <Setter Property="BackgroundColor" Value="{DynamicResource FamilySurface}" />
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="MinimumHeightRequest" Value="46" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+                <Setter Property="TitleColor" Value="{DynamicResource FamilyMuted}" />
+                <Setter Property="BackgroundColor" Value="{DynamicResource FamilySurface}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="MinimumHeightRequest" Value="46" />
+            </Style>
+            <Style TargetType="RadioButton">
+                <Setter Property="TextColor" Value="{DynamicResource FamilyText}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

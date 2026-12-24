@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Good.Family.App.Pages.FamilyPinPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:Good.Family.App.Controls"
+    Title="Family PIN">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" MaximumWidthRequest="560" Spacing="14">
+            <Label Text="With a Family PIN, a parent can add extra playtime for today from inside a game. It does nothing else: it doesn't unlock profiles, allow blocked games or change everyday limits." />
+            <controls:PinField x:Name="Pin" />
+            <Label Style="{StaticResource Hint}" Text="Digits only, any length. Leave blank to turn it off. It is stored as readable text and anyone who can open this app can see it." />
+            <Button AutomationId="save-family-pin" Clicked="OnSave" Style="{StaticResource FamilyPrimary}" Text="Save" />
+            <Label x:Name="StatusLabel" Style="{StaticResource Hint}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

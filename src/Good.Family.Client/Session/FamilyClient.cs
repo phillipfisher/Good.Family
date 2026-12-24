@@ -61,6 +61,9 @@ public sealed class FamilyClient : IAsyncDisposable
     /// <summary>The player of the running session, or the locked profile that needs its PIN.</summary>
     public ProfileSummary? CurrentProfile { get; private set; }
 
+    /// <summary>Changes with every started session, so a shell can tell two sessions of the same player apart.</summary>
+    public int SessionNumber { get; private set; }
+
     /// <summary>Why the last session ended without the player asking for it.</summary>
     public SessionEndReason? LastEndReason { get; private set; }
 
@@ -586,6 +589,7 @@ public sealed class FamilyClient : IAsyncDisposable
 
         _meter = new UsageMeter(_time, profile.Id, GameId);
         _storeFailingSince = null;
+        SessionNumber++;
         CurrentProfile = profile;
         LastEndReason = null;
         SetState(FamilyClientState.Playing);

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Family.App/Good.Family.App.csproj" />
+    <Project Path="src/Good.Family.Client/Good.Family.Client.csproj" />
+    <Project Path="src/Good.Family.Core/Good.Family.Core.csproj" />
+    <Project Path="src/Good.Family.Storage/Good.Family.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Family.Client.Tests/Good.Family.Client.Tests.csproj" />
+    <Project Path="tests/Good.Family.Core.Tests/Good.Family.Core.Tests.csproj" />
+    <Project Path="tests/Good.Family.Storage.Tests/Good.Family.Storage.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/RenderArt/RenderArt.csproj" />
+  </Folder>
+</Solution>

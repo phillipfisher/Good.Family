@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<!-- Readable PINs and photos stay on this device. The explicit backup file is the way to move them. -->
+	<application android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="Good Family"></application>
+	<!-- The only network use is the optional refresh of the public game catalog. -->
+	<uses-permission android:name="android.permission.INTERNET" />
+</manifest>
