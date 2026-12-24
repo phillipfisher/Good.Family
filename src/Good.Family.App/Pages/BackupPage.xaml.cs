@@ -49,7 +49,7 @@ public partial class BackupPage : ContentPage
         var saved = await BackupDestination.SaveAsync(path);
 #if !IOS
         Directory.Delete(folder, true); // iOS may still be reading it after the share sheet closes.
-        Report(saved ? $"Backup saved with {family.Profiles.Count} profiles." : "No backup was saved.");
+        Report(saved ? $"Backup saved with {Count(family.Profiles.Count)}." : "No backup was saved.");
 #else
         Report(saved ? "Check that the backup is where you chose to save it." : string.Empty);
 #endif
