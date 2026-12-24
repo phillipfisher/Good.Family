@@ -40,11 +40,11 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **iOS simulator (iOS 27.2, ad-hoc signed), 24 Dec 2026:** Sample A, Sample B and Good Family were installed as separate apps in that order. All three used one App Group store with the same Player, also after a relaunch and after Good Family was removed. CI repeats this in the Good.Frame repository, but a simulator timeout ends that check without an error, so read its log before counting it as a pass. The check launches the apps and reads the store; nobody has used the iOS screens by hand.
 
-**TestFlight, 24 Dec 2026:** the action built and signed 0.1.0 (1.2) with the App Group, and App Store Connect accepted the upload. Nobody has recorded a run on a real iPhone yet.
+**TestFlight, 24 Dec 2026:** the action built and signed 0.1.0 (1.2) with the App Group, and App Store Connect accepted the upload. The owner then tried it on a real iPhone and reported that it seems to work; the exact steps, device and iOS version were not recorded.
 
 ## Not verified
 
-- Any physical phone or tablet, iPad layouts, signed iOS builds, or an App Group with a real provisioning profile.
+- Android phones and tablets, iPad layouts, and sharing players between two signed apps on a real iPhone.
 - By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.
 - Screen readers, large text and landscape. Labels exist, but nobody has listened to them yet.
