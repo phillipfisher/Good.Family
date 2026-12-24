@@ -7,8 +7,10 @@ group=group.com.phillipfisher.goodgames
 app=$(find src/Good.Family.App/bin/Debug -name '*.app' -path '*iossimulator*' -maxdepth 5 | head -1)
 mkdir -p artifacts/ios
 ditto -c -k --keepParent "$app" "artifacts/ios/GoodFamily-simulator.zip"
-runtime=$(xcrun simctl list runtimes ios available -j | python3 -c 'import json,sys; print(json.load(sys.stdin)["runtimes"][-1]["identifier"])')
-type=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; print([d["identifier"] for d in json.load(sys.stdin)["devicetypes"] if "iPhone" in d["name"]][-1])')
+read -r runtime type < <(xcrun simctl list runtimes ios available -j | python3 -c '
+import json, sys
+r = json.load(sys.stdin)["runtimes"][-1]
+print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone"][-1])')
 sim=$(xcrun simctl create GoodFamilySmoke "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
 xcrun simctl bootstatus "$sim" -b

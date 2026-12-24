@@ -450,6 +450,12 @@ public sealed class FamilyClient : IAsyncDisposable
             return await MigrateAsync(new MigrationRequest(local, target), ct).ConfigureAwait(false);
         }
 
+        if (Mode == StoreMode.Shared && _local.StandaloneId is null)
+        {
+            // A game first played with Good Family must also find its save again if Good Family is removed.
+            SaveLocal(_local with { StandaloneId = target });
+        }
+
         return true;
     }
 

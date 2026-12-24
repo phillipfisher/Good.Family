@@ -443,6 +443,19 @@ public sealed class FamilyClientTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task Game_first_played_with_family_keeps_its_save_after_uninstall()
+    {
+        var a = await _device.LaunchAsync(_a);
+        var player = a.CurrentProfile!.Id;
+        _a.Score = 7;
+        await a.SwitchPlayerAsync(Ct);
+
+        _device.FamilyInstalled = false;
+        a = await _device.LaunchAsync(_a);
+        Assert.Equal((StoreMode.Standalone, player, 7), (a.Mode, a.CurrentProfile!.Id, _a.Score));
+    }
+
+    [Fact]
     public async Task Uninstalling_family_during_play_saves_first()
     {
         await _device.AddAsync("Kid");
