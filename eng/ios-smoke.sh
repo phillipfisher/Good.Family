@@ -10,10 +10,10 @@ group=group.com.phillipfisher.goodgames
 app=$(find src/Good.Family.App/bin/Debug -name '*.app' -path '*iossimulator*' -maxdepth 5 | head -1)
 mkdir -p artifacts/ios
 read -r runtime type < <(xcrun simctl list runtimes ios available -j | SDK=$(xcrun --sdk iphonesimulator --show-sdk-version) python3 -c '
-import json, os, sys
+import json, os, re, sys
 runtimes = json.load(sys.stdin)["runtimes"]
 r = next((r for r in runtimes if r["version"].startswith(os.environ["SDK"])), runtimes[-1])
-print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone"][-1])')
+print(r["identifier"], [d["identifier"] for d in r["supportedDeviceTypes"] if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])][-1])')
 step "$runtime $type"
 sim=$(xcrun simctl create GoodFamilySmoke "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
