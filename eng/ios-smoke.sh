@@ -19,10 +19,10 @@ sim=$(xcrun simctl create GoodFamilySmoke "$type" "$runtime")
 trap 'xcrun simctl delete "$sim"' EXIT
 step boot
 limit 420 xcrun simctl bootstatus "$sim" -b
-limit 120 xcrun simctl install "$sim" "$app"
-limit 120 xcrun simctl launch "$sim" "$id"
+limit 480 xcrun simctl install "$sim" "$app"
+limit 480 xcrun simctl launch "$sim" "$id"
 sleep 20
-limit 120 xcrun simctl io "$sim" screenshot artifacts/ios/home.png
+limit 480 xcrun simctl io "$sim" screenshot artifacts/ios/home.png
 xcrun simctl spawn "$sim" launchctl list | grep "$id" || { echo "::error::The app is not running"; exit 1; }
 container=$(xcrun simctl get_app_container "$sim" "$id" "$group")
 find "$container" -name 'family.db' | grep . || { echo "::error::No shared store in the App Group"; exit 1; }

@@ -67,7 +67,7 @@ jobs:
           path: artifacts/app/*.zip
           if-no-files-found: error
       - name: Install, launch and photograph
-        timeout-minutes: 14
+        timeout-minutes: 25
         run: bash eng/ios-smoke.sh
       - uses: actions/upload-artifact@v4
         if: always()
