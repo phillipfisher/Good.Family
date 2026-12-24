@@ -8,7 +8,8 @@ public sealed class PinField : ContentView
         IsPassword = true,
         Keyboard = Keyboard.Numeric,
         MaxLength = Good.Family.Core.PinRules.MaxLength,
-        Placeholder = "No PIN",
+        // Also the accessible name. A semantic description would make Android read the PIN aloud.
+        Placeholder = "PIN (none)",
         IsSpellCheckEnabled = false,
         IsTextPredictionEnabled = false,
     };
@@ -23,7 +24,6 @@ public sealed class PinField : ContentView
         };
         _entry.AutomationId = "pin";
         _entry.TextChanged += (_, _) => Changed?.Invoke(this, EventArgs.Empty);
-        SemanticProperties.SetDescription(_entry, "PIN, digits only, blank for none");
         var grid = new Grid { ColumnSpacing = 8, ColumnDefinitions = [new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto)] };
         grid.Add(_entry);
         grid.Add(reveal, 1);

@@ -293,10 +293,10 @@ public sealed class FamilyClient : IAsyncDisposable
                 return true;
             }
 
-            await SendUsageAsync(ct).ConfigureAwait(false);
             var profile = CurrentProfile!;
             if (profile is { HasPin: true, AutoLock: AutoLockDelay.Immediately })
             {
+                await SendUsageAsync(ct).ConfigureAwait(false);
                 await LockAsync(profile, ct).ConfigureAwait(false);
                 return true;
             }
@@ -310,6 +310,8 @@ public sealed class FamilyClient : IAsyncDisposable
                 // The session is still open in memory; ending it later saves again and reports failure then.
             }
 
+            // After the save: the system may stop the app at any moment, and progress matters more than two seconds of usage.
+            await SendUsageAsync(ct).ConfigureAwait(false);
             return true;
         },
         cancellationToken);

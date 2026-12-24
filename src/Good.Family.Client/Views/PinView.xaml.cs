@@ -14,7 +14,8 @@ public partial class PinView : ContentView
         ArgumentNullException.ThrowIfNull(profile);
         InitializeComponent();
         TitleLabel.Text = FamilyStrings.Text(text.EnterPinFormat, profile.Name);
-        SemanticProperties.SetDescription(PinEntry, text.Pin);
+        // Not a semantic description: on Android MAUI appends the typed text to it, which would read the PIN aloud.
+        PinEntry.Placeholder = text.Pin;
         SubmitButton.Text = text.Continue;
         BackButton.Text = text.SwitchPlayer;
         _countdown = new RetryCountdown(this, () => client.PinRetryDelay(profile.Id), text, SubmitButton, ErrorLabel);

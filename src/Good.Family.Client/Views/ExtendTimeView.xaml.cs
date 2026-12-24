@@ -13,8 +13,8 @@ public partial class ExtendTimeView : ContentView
         InitializeComponent();
         TitleLabel.Text = FamilyStrings.Text(text.AddTimeTitleFormat, profile.Name);
         ExplanationLabel.Text = text.AddTimeExplanation;
+        // Not a semantic description: on Android MAUI appends the typed text to it, which would read the PIN aloud.
         PinEntry.Placeholder = text.FamilyPin;
-        SemanticProperties.SetDescription(PinEntry, text.FamilyPin);
         SubmitButton.Text = text.AddTime;
         BackButton.Text = text.Back;
         var countdown = new RetryCountdown(this, () => client.PinRetryDelay(null), text, SubmitButton, ErrorLabel);
