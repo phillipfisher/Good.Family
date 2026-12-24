@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Authors>Phillip Fisher</Authors>
+    <Product>Good Family</Product>
+    <Copyright>Copyright © 2026 Phillip Fisher</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/phillipfisher/Good.Family</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/phillipfisher/Good.Family</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GoodFamilyLibTfm>net11.0</GoodFamilyLibTfm>
+    <!-- One version for all three packages; Good.Frame pins it exactly. -->
+    <Version>0.1.0-preview.1</Version>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>
