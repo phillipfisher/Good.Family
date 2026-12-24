@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "games": [
+    {
+      "id": "good-pixel",
+      "name": "Good Pixel",
+      "description": "Color-by-number pixel art puzzles.",
+      "status": "released"
+    },
+    {
+      "id": "good-gulp",
+      "name": "Good Gulp",
+      "description": "Hole and object collection puzzles.",
+      "status": "planned"
+    },
+    {
+      "id": "good-sort",
+      "name": "Good Sort",
+      "description": "Sorting puzzles.",
+      "status": "planned"
+    },
+    {
+      "id": "good-match",
+      "name": "Good Match",
+      "description": "Matching puzzles.",
+      "status": "planned"
+    },
+    {
+      "id": "good-stack",
+      "name": "Good Stack",
+      "description": "Stacking puzzles.",
+      "status": "planned"
+    },
+    {
+      "id": "good-merge",
+      "name": "Good Merge",
+      "description": "Merging puzzles.",
+      "status": "planned"
+    },
+    {
+      "id": "good-puzzles",
+      "name": "Good Puzzles",
+      "description": "A collection of related puzzles, initially magic squares and jigsaw puzzles.",
+      "status": "planned"
+    }
+  ]
+}
