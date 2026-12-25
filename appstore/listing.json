@@ -1,0 +1,20 @@
+{
+  "appId": null,
+  "bundleId": "com.phillipfisher.goodfamily",
+  "platform": "IOS",
+  "version": "1.0.0",
+  "locale": "en-US",
+  "copyright": "2026 Phillip Fisher",
+  "versionMetadata": {
+    "description": "Make family gaming a little simpler with Good Family, the companion app for Good Games.\n\nCreate a profile for each player, choose a friendly avatar or a photo, and manage which participating Good Games titles each profile can play. Set daily playtime limits and grant extra time when needed. A Family PIN helps keep parent settings separate from player profiles.\n\nProfiles and settings are shared with compatible Good Games titles on the same device. Manage the game list even before a game is installed. Archive profiles and export or restore your family profiles with a local backup file. Game saves remain managed by each game.\n\nGood Family is a household convenience for participating Good Games titles, not a device-wide parental control or a security tool. It works offline; the public game catalog may refresh while the app is open. Family information stays on the device unless you choose to export a backup.\n\nFree. No ads, purchases, accounts, subscriptions or tracking.\n\nGood games. No ads. No strings attached.",
+    "promotionalText": "One place for your Good Games family profiles, player avatars, game access and daily playtime limits. Free, with no ads or accounts.",
+    "keywords": "parental controls,playtime,player profiles,game access,time limit,avatar,offline,family games",
+    "supportUrl": "https://phillipfisher.github.io/Good.Games.Website/support/",
+    "marketingUrl": "https://phillipfisher.github.io/Good.Games.Website/good-family/"
+  },
+  "appMetadata": {
+    "name": "Good Games Family Companion",
+    "subtitle": "Profiles & Playtime Limits",
+    "privacyPolicyUrl": "https://phillipfisher.github.io/Good.Games.Website/privacy/#good-family"
+  }
+}
