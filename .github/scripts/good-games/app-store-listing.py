@@ -106,7 +106,7 @@ class Apple:
     def request(self, method, path, payload=None):
         url = path if path.startswith(ORIGIN + "/") else ORIGIN + path
         u = urlsplit(url)
-        if u.scheme != "https" or u.netloc != "api.appstoreconnect.apple.com" or not u.path.startswith("/v1/"):
+        if u.scheme != "https" or u.netloc != "api.appstoreconnect.apple.com" or not (u.path.startswith("/v1/") or (method == "GET" and u.path.startswith("/v2/appAvailabilities/"))):
             raise ValueError("Unexpected Apple API URL")
         req = Request(url, method=method, data=json.dumps(payload).encode() if payload else None,
                       headers={"Authorization": "Bearer " + self.token(),
