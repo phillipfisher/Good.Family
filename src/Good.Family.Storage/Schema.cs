@@ -85,6 +85,9 @@ internal static class Schema
         ) STRICT;
         INSERT INTO catalog_cache (id) VALUES (1);
         """,
+
+        // Additive, so min_client_schema stays 1: games that only know version 1 keep working and ignore the setting.
+        "ALTER TABLE profiles ADD COLUMN prevent_deletes INTEGER NOT NULL DEFAULT 0;",
     ];
 
     public static int Current => Migrations.Count;

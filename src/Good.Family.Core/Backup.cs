@@ -20,6 +20,9 @@ public sealed record BackupProfile(
     public byte[]? Photo { get; init; }
 
     public bool HasPhoto { get; init; }
+
+    /// <summary>Added after version 1 shipped. Older backups lack it and mean off; older apps ignore it.</summary>
+    public bool PreventInGameDeletes { get; init; }
 }
 
 /// <summary>Identity and policy only. There is no usage, extension, session or game data in a backup.</summary>

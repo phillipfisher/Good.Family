@@ -23,6 +23,7 @@ public static class FamilyClientServices
             p.GetRequiredService<IGameProfileHost>(),
             p.GetRequiredService<IFamilyDispatcher>(),
             p.GetRequiredService<TimeProvider>()));
+        services.TryAddSingleton<Views.FamilyDeleteGuard>();
         return services;
     }
 

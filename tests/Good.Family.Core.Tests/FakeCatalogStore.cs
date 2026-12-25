@@ -20,6 +20,7 @@ internal sealed class FakeCatalogStore : IFamilyAdminStore
     public Task<ProfileStatus> GetProfileStatusAsync(Guid profileId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public Task<byte[]?> GetPhotoAsync(Guid profileId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public Task<bool> VerifyProfilePinAsync(Guid profileId, string pin, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+    public Task<bool> VerifyFamilyPinAsync(string pin, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public Task<ProfileSummary?> RecordUsageAsync(UsageCheckpoint checkpoint, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public Task<GrantResult> GrantWithFamilyPinAsync(Guid profileId, string gameId, string familyPin, TimeGrant grant, CancellationToken cancellationToken = default) => throw new NotSupportedException();
     public Task<FamilyOverview> GetOverviewAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();

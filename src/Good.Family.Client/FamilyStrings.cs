@@ -24,6 +24,11 @@ public record FamilyStrings
     public string FamilyPin { get; init; } = "Family PIN";
     public string AddTimeExplanation { get; init; } = "Extra time lasts until 4 AM. It also raises the daily total for all games when that total is what ran out. Unlimited lifts the daily total and this game's limit for today.";
     public string NoFamilyPin { get; init; } = "There is no Family PIN. A parent can add time in Good Family.";
+    public string AskParent { get; init; } = "Ask a parent";
+    public string ApproveDeleteExplanation { get; init; } = "Deleting and starting over are protected for this player. A parent can enter the Family PIN to allow it this once.";
+    public string AllowOnce { get; init; } = "Allow once";
+    public string NoFamilyPinForDelete { get; init; } = "Deleting and starting over are protected for this player, and there is no Family PIN yet. A parent can set one in Good Family.";
+    public string DeleteUnavailable { get; init; } = "Nothing was deleted. Try again in a moment.";
     public string MinutesFormat { get; init; } = "+{0} min";
     public string UnlimitedToday { get; init; } = "Unlimited today";
     public string TimeAddedFormat { get; init; } = "Added. {0} left today.";

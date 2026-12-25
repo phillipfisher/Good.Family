@@ -247,7 +247,18 @@ public sealed class FamilyClient : IAsyncDisposable
         },
         cancellationToken);
 
-    /// <summary>Stops counting while an extension dialog covers the game. Dispose to continue.</summary>
+    /// <summary>
+    /// Call before the game deletes, resets or replaces the current player's progress. Without a restriction this is
+    /// <see cref="DeleteOutcome.Allowed"/> at once. MAUI games use <see cref="Views.FamilyDeleteGuard"/>, which also shows the PIN prompt.
+    /// </summary>
+    public Task<DeleteResult> RequestDeleteAsync(CancellationToken cancellationToken = default) =>
+        LockedAsync(ct => RequestDeleteCoreAsync(null, ct), cancellationToken);
+
+    /// <summary>Uses the Family PIN for one delete or reset. Nothing stays unlocked and no setting changes.</summary>
+    public Task<DeleteResult> RequestDeleteWithPinAsync(string familyPin, CancellationToken cancellationToken = default) =>
+        LockedAsync(ct => RequestDeleteCoreAsync(familyPin ?? string.Empty, ct), cancellationToken);
+
+    /// <summary>Stops counting while a parent's PIN dialog covers the game. Dispose to continue.</summary>
     public async Task<IAsyncDisposable> SuspendCountingAsync(CancellationToken cancellationToken = default)
     {
         await LockedAsync(
@@ -562,6 +573,59 @@ public sealed class FamilyClient : IAsyncDisposable
         }
 
         return await StartAsync(profile, ct).ConfigureAwait(false);
+    }
+
+    private async Task<DeleteResult> RequestDeleteCoreAsync(string? pin, CancellationToken ct)
+    {
+        if (State != FamilyClientState.Playing || CurrentProfile is not { } player)
+        {
+            return new DeleteResult(DeleteOutcome.Unavailable);
+        }
+
+        try
+        {
+            // Read again: a parent may have changed the setting a moment ago.
+            var snapshot = await _store!.GetSnapshotAsync(GameId, ct).ConfigureAwait(false);
+            HasFamilyPin = snapshot.HasFamilyPin;
+            if (snapshot.Profiles.FirstOrDefault(p => p.Id == player.Id) is not { } latest)
+            {
+                return new DeleteResult(DeleteOutcome.Unavailable);
+            }
+
+            if (!latest.PreventInGameDeletes)
+            {
+                return new DeleteResult(DeleteOutcome.Allowed);
+            }
+
+            if (!snapshot.HasFamilyPin)
+            {
+                return new DeleteResult(DeleteOutcome.NoFamilyPin);
+            }
+
+            if (pin is null)
+            {
+                return new DeleteResult(DeleteOutcome.NeedsFamilyPin);
+            }
+
+            if (_throttle.Remaining(FamilyPinKey) is { Ticks: > 0 } wait)
+            {
+                return new DeleteResult(DeleteOutcome.RetryLater, wait);
+            }
+
+            if (!await _store.VerifyFamilyPinAsync(pin, ct).ConfigureAwait(false))
+            {
+                _throttle.Fail(FamilyPinKey);
+                return new DeleteResult(DeleteOutcome.WrongPin, PinThrottle.Delay);
+            }
+
+            _throttle.Succeed(FamilyPinKey);
+            return new DeleteResult(DeleteOutcome.Allowed);
+        }
+        catch (FamilyStoreException)
+        {
+            // The last known setting decides, so a passing problem neither opens nor blocks more than before.
+            return new DeleteResult(player.PreventInGameDeletes ? DeleteOutcome.StoreUnavailable : DeleteOutcome.Allowed);
+        }
     }
 
     private static SelectOutcome? Refusal(ProfileSummary? profile) => profile?.Access switch

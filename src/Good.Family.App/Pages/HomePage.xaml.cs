@@ -58,6 +58,11 @@ public partial class HomePage : ContentPage
             parts.Add(blocked == 1 ? AppResources.SummaryOneGameOff : Labels.Format(AppResources.SummaryGamesOff, blocked));
         }
 
+        if (p.PreventInGameDeletes)
+        {
+            parts.Add(AppResources.SummaryDeletesOff);
+        }
+
         return string.Join(" · ", parts);
     }
 
@@ -75,9 +80,10 @@ public partial class HomePage : ContentPage
 
     private async Task OpenEditorAsync(Guid? id) => await this.TryAsync(async () =>
     {
-        var profile = id is null ? null : (await _services.Store.GetOverviewAsync()).Profiles.FirstOrDefault(p => p.Id == id);
+        var family = await _services.Store.GetOverviewAsync();
+        var profile = id is null ? null : family.Profiles.FirstOrDefault(p => p.Id == id);
         var catalog = await _services.GetGamesAsync();
-        await Navigation.PushModalAsync(new ProfileEditorPage(_services, profile, catalog, RefreshAsync));
+        await Navigation.PushModalAsync(new ProfileEditorPage(_services, profile, family.Settings.FamilyPin is not null, catalog, RefreshAsync));
     });
 
     private async void OnAdd(object? sender, EventArgs e) => await EditAsync(null);

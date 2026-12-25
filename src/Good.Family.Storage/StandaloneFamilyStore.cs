@@ -20,6 +20,8 @@ public sealed class StandaloneFamilyStore(Guid playerId, TimeProvider time) : IF
 
     public Task<bool> VerifyProfilePinAsync(Guid profileId, string pin, CancellationToken cancellationToken = default) => Task.FromResult(false);
 
+    public Task<bool> VerifyFamilyPinAsync(string pin, CancellationToken cancellationToken = default) => Task.FromResult(false);
+
     public Task<ProfileSummary?> RecordUsageAsync(UsageCheckpoint checkpoint, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(checkpoint);

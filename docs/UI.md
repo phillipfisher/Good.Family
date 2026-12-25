@@ -23,6 +23,7 @@ Top-level profile list is central. Selecting card opens one scrollable editor. S
     Profile name [ editable name ]
     Profile PIN  [ •••• ] [show/hide]    (blank = none)
     Automatically lock [5 minutes v]
+    Prevent In-Game Deletes [toggle]     (off; warns when no Family PIN is set)
     Combined daily playtime
       Weekdays     [2 hours v]
       Weekends     [3 hours v]
@@ -46,12 +47,13 @@ Original illustrated gallery, immediately available. Import local photo action �
 
 ## Family PIN and settings
 
-Family PIN field masked, reveal/edit/remove; no fixed digit count and empty disables. Explain it permits only time extensions inside games. No account/password recovery. Shared startup: remember last player vs show picker each launch. Game Catalog settings: list all catalog games, last check/success, refresh action, error only here; offline cache. Backup & Restore: export full family, import validated file → replace/merge → matching-data precedence once, default keep existing → summary/confirm; show readable-PIN/photo warning, validation error and completion status. Archived profiles list with restore. No global access gate.
+Family PIN field masked, reveal/edit/remove; no fixed digit count and empty disables. Explain it permits only time extensions and single protected deletes inside games. No account/password recovery. Shared startup: remember last player vs show picker each launch. Game Catalog settings: list all catalog games, last check/success, refresh action, error only here; offline cache. Backup & Restore: export full family, import validated file → replace/merge → matching-data precedence once, default keep existing → summary/confirm; show readable-PIN/photo warning, validation error and completion status. Archived profiles list with restore. No global access gate.
 
 ## Reusable in-game screens (theme from host)
 
 - Profile selection: cards with avatar, name, game-specific frame, optional progress, lock indicator. Blocked cards visible disabled (not just hidden); exhausted profiles show time explanation/extension option if permitted. CTA to Good Family (open or offer store/install info as appropriate; do not require installation). No profile mutation tools inside game. Only select from main menu or initial/locked/expired entry.
 - PIN modal: profile name, numeric input masked, submit/back; wrong PIN error and visible 5s retry countdown; cancellation doesn't unlock. Separate Family PIN modal for time extension; correct family PIN cannot authenticate a profile.
+- Delete approval: opened by the game's own visible delete or reset button for a protected player. Names the action, takes the Family PIN once, Allow once or Back. Without a Family PIN it explains what a parent can do.
 - Warning: unobtrusive five-minute remaining notice, dismissible; expiry stops play and saves, then returns to picker.
 - Time expired: explain restriction, Family PIN extension option if set, alternative eligible profiles; no bypass of game block. Extra time chooser +5/+15/+30/+60 minutes or Unlimited for today; explain scope and 4 AM reset.
 - New avatar frame reward (host owned): preview, name, Equip Frame, Maybe Later; selection gallery owns earned frames only + no frame. Display game-specific frame on profile picker and menu.

@@ -28,6 +28,13 @@
                 <Picker x:Name="LockPicker" SelectedIndexChanged="OnEdited" SemanticProperties.Description="{x:Static s:AppResources.AutoLock}" />
                 <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.AutoLockHint}" />
 
+                <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="{x:Static s:AppResources.PreventDeletes}" VerticalOptions="Center" />
+                    <Switch x:Name="PreventDeletes" Grid.Column="1" AutomationId="prevent-deletes" OnColor="{DynamicResource FamilyAccent}" SemanticProperties.Description="{x:Static s:AppResources.PreventDeletes}" SemanticProperties.Hint="{x:Static s:AppResources.PreventDeletesHint}" Toggled="OnPreventDeletes" />
+                </Grid>
+                <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.PreventDeletesHint}" />
+                <Label x:Name="NeedsFamilyPin" AutomationId="needs-family-pin" IsVisible="False" Text="{x:Static s:AppResources.PreventDeletesNeedsPin}" TextColor="{DynamicResource FamilyDanger}" />
+
                 <Label Margin="0,14,0,0" Style="{StaticResource Heading}" Text="{x:Static s:AppResources.CombinedPlaytime}" />
                 <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.CombinedPlaytimeHint}" />
                 <VerticalStackLayout x:Name="CombinedLimits" Spacing="8" />

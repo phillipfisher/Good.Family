@@ -17,7 +17,7 @@ Projects:
 ## Data ownership
 
 Model logical records with actual SQL/migration design documented as implementation proceeds:
-- Profile: GUID ID, name, avatar kind/asset ID or custom photo reference, optional PIN TEXT, archive flag, background-lock duration, revision.
+- Profile: GUID ID, name, avatar kind/asset ID or custom photo reference, optional PIN TEXT, archive flag, background-lock duration, Prevent In-Game Deletes flag (schema 2; additive, so schema 1 games keep working), revision.
 - Family settings: singleton including optional Family PIN TEXT, startup selector preference, stable default Player mapping, schema/version metadata.
 - Profile policy: combined weekday/weekend finite duration or unlimited sentinel.
 - Per-game policy: profile ID + stable game ID, explicit blocked flag, weekday/weekend allowance; missing record = allowed/unlimited.

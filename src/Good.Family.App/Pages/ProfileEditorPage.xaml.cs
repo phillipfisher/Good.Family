@@ -17,6 +17,7 @@ public partial class ProfileEditorPage : ContentPage
     private readonly AppServices _services;
     private readonly ProfileDetails? _original;
     private readonly Func<Task> _closed;
+    private readonly bool _hasFamilyPin;
     private readonly LimitPicker _weekday;
     private readonly LimitPicker _weekend;
     private readonly Dictionary<string, (Switch Allowed, LimitPicker Weekday, LimitPicker Weekend)> _games = [];
@@ -25,17 +26,19 @@ public partial class ProfileEditorPage : ContentPage
     private bool _dirty;
     private bool _closing;
 
-    public ProfileEditorPage(AppServices services, ProfileDetails? profile, GameCatalog catalog, Func<Task> closed)
+    public ProfileEditorPage(AppServices services, ProfileDetails? profile, bool hasFamilyPin, GameCatalog catalog, Func<Task> closed)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         _services = services;
         _original = profile;
+        _hasFamilyPin = hasFamilyPin;
         _closed = closed;
         InitializeComponent();
         TitleLabel.Text = profile is null ? AppResources.AddFamilyMember : AppResources.EditProfile;
         ExistingActions.IsVisible = profile is not null;
         NameEntry.Text = profile?.Name;
         Pin.Pin = profile?.Pin;
+        PreventDeletes.IsToggled = profile?.PreventInGameDeletes ?? false;
         foreach (var (text, _) in Locks)
         {
             LockPicker.Items.Add(text);
@@ -119,6 +122,13 @@ public partial class ProfileEditorPage : ContentPage
 
     private void OnEdited(object? sender, EventArgs e) => _dirty = true;
 
+    private void OnPreventDeletes(object? sender, ToggledEventArgs e)
+    {
+        // Without a Family PIN nobody could approve a delete inside a game.
+        NeedsFamilyPin.IsVisible = e.Value && !_hasFamilyPin;
+        _dirty = true;
+    }
+
     private async void OnChangeAvatar(object? sender, EventArgs e) => await Navigation.PushModalAsync(new AvatarPickerPage(_avatar, (avatar, photo) =>
     {
         _avatar = avatar;
@@ -163,6 +173,7 @@ public partial class ProfileEditorPage : ContentPage
                 new WeeklyAllowance(_weekday.Read(), _weekend.Read()),
                 _games.ToDictionary(g => g.Key, g => new GamePolicy(!g.Value.Allowed.IsToggled, new WeeklyAllowance(g.Value.Weekday.Read(), g.Value.Weekend.Read()))))
             {
+                PreventInGameDeletes = PreventDeletes.IsToggled,
                 NewPhoto = _avatar.Kind == AvatarKind.Photo ? _newPhoto : null,
             };
             if (_original is null)

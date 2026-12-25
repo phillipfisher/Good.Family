@@ -17,7 +17,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GoodFamilyLibTfm>net11.0</GoodFamilyLibTfm>
     <!-- One version for all three packages; Good.Frame pins it exactly. -->
-    <Version>0.1.0-preview.2</Version>
+    <Version>0.1.0-preview.3</Version>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 </Project>

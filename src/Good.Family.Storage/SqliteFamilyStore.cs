@@ -88,6 +88,11 @@ public sealed partial class SqliteFamilyStore : IFamilyAdminStore
         false,
         cancellationToken);
 
+    public Task<bool> VerifyFamilyPinAsync(string pin, CancellationToken cancellationToken = default) => RunAsync(
+        db => db.Text("SELECT family_pin FROM family WHERE id = 1") is { } stored && string.Equals(stored, pin, StringComparison.Ordinal),
+        false,
+        cancellationToken);
+
     public Task<ProfileSummary?> RecordUsageAsync(UsageCheckpoint checkpoint, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(checkpoint);
@@ -201,7 +206,7 @@ public sealed partial class SqliteFamilyStore : IFamilyAdminStore
     private static ProfileSummary? Summary(Db db, Guid id, string gameId, DateOnly today)
     {
         var rows = db.Query(
-            "SELECT name, avatar_kind, avatar_asset, photo_revision, pin IS NOT NULL, auto_lock, revision FROM profiles WHERE id = $id",
+            "SELECT name, avatar_kind, avatar_asset, photo_revision, pin IS NOT NULL, auto_lock, revision, prevent_deletes FROM profiles WHERE id = $id",
             r => new
             {
                 Name = r.GetString(0),
@@ -209,6 +214,7 @@ public sealed partial class SqliteFamilyStore : IFamilyAdminStore
                 HasPin = r.GetBoolean(4),
                 AutoLock = Db.Enumeration(r.GetInt64(5), AutoLockDelay.FiveMinutes),
                 Revision = r.GetInt64(6),
+                PreventDeletes = r.GetBoolean(7),
             },
             ("id", id));
         if (rows.Count == 0)
@@ -218,7 +224,10 @@ public sealed partial class SqliteFamilyStore : IFamilyAdminStore
 
         var p = rows[0];
         var access = PolicyEvaluator.Evaluate(Inputs(db, id, gameId, today));
-        return new ProfileSummary(id, p.Name, p.Avatar, p.HasPin, p.AutoLock, access.Access, access.CombinedRemaining, access.GameRemaining, p.Revision);
+        return new ProfileSummary(id, p.Name, p.Avatar, p.HasPin, p.AutoLock, access.Access, access.CombinedRemaining, access.GameRemaining, p.Revision)
+        {
+            PreventInGameDeletes = p.PreventDeletes,
+        };
     }
 
     private static PolicyInputs Inputs(Db db, Guid id, string gameId, DateOnly day)

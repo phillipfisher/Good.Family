@@ -6,7 +6,7 @@ using Microsoft.Extensions.Time.Testing;
 namespace Good.Family.Storage.Tests;
 
 /// <summary>
-/// Opens files written by 0.1.0-preview.1, the version already on people's devices. The fixtures are synthetic and frozen:
+/// Opens files written by 0.1.0-preview.1 (v1) and 0.1.0-preview.3 (v2), the versions already on people's devices. The fixtures are synthetic and frozen:
 /// never regenerate them to make a test pass. Add a new pair when the schema or backup format changes.
 /// </summary>
 public sealed class CompatibilityTests : IDisposable
@@ -34,7 +34,7 @@ public sealed class CompatibilityTests : IDisposable
 
         await AssertFamilyAsync(store);
         Assert.Equal(Kid, (await store.EnsureDefaultProfileAsync("good-pixel", Ct)).Profiles.Single().Id);
-        Assert.Equal(2, (await store.GetOverviewAsync(Ct)).Profiles.Count);
+        Assert.Equal([false, false], (await store.GetOverviewAsync(Ct)).Profiles.Select(p => p.PreventInGameDeletes));
     }
 
     [Theory]
@@ -47,6 +47,27 @@ public sealed class CompatibilityTests : IDisposable
         await store.RestoreAsync(await BackupFile.ReadAsync(file, Ct), mode, RestoreConflict.KeepExisting, Ct);
 
         await AssertFamilyAsync(store);
+    }
+
+    [Fact]
+    public async Task Version_2_files_keep_the_delete_protection()
+    {
+        var path = Path.Combine(_dir, "family.db");
+        File.Copy(Fixture("family-v2.db"), path);
+        var opened = new SqliteFamilyStore(path, _time);
+        await AssertFamilyAsync(opened);
+        Assert.Equal([true, false], (await opened.GetOverviewAsync(Ct)).Profiles.Select(p => p.PreventInGameDeletes));
+
+        await using var file = File.OpenRead(Fixture("family-v2.goodfamilybackup"));
+        var restored = new SqliteFamilyStore(Path.Combine(_dir, "restored.db"), _time);
+        await restored.RestoreAsync(await BackupFile.ReadAsync(file, Ct), RestoreMode.Merge, RestoreConflict.KeepExisting, Ct);
+        await AssertFamilyAsync(restored);
+        Assert.True((await restored.GetSnapshotAsync("good-pixel", Ct)).Profiles.Single().PreventInGameDeletes);
+
+        // A backup from before the setting means off, also for a profile that had it on.
+        await using var old = File.OpenRead(Fixture("family-v1.goodfamilybackup"));
+        await restored.RestoreAsync(await BackupFile.ReadAsync(old, Ct), RestoreMode.Merge, RestoreConflict.UseBackup, Ct);
+        Assert.DoesNotContain((await restored.GetOverviewAsync(Ct)).Profiles, p => p.PreventInGameDeletes);
     }
 
     private static async Task AssertFamilyAsync(SqliteFamilyStore store)

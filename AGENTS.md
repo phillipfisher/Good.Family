@@ -15,6 +15,7 @@ If two of these disagree, name both documents and your proposed resolution in th
 
 - **Direction:** Good.Family.Core ← Storage ← Client ← Good.Frame ← games. Nothing here references Good.Frame, not even the app. The catalog is copied as data.
 - **Permanent identifiers:** profile GUIDs, game IDs, app ID, App Group, Android authority and permission, URL scheme. Never change or reuse them.
+- **Deletes in games:** Prevent In-Game Deletes works only if games ask first. Keep [docs/DELETE-PROTECTION.md](docs/DELETE-PROTECTION.md) correct when the client changes.
 - **Existing data:** never reset a damaged or newer database. Migrations are append-only, transactional and tested against the frozen files in `tests/Fixtures`. Do not regenerate those files.
 - **Game saves:** never read, change or delete them.
 - **Packages:** any change to Core, Storage or Client needs a new version in `Directory.Build.props`, coordinated with Good.Frame, which pins an exact version. A version that a game already ships must not change its compiled code.

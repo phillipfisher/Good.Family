@@ -17,6 +17,9 @@ public static class FamilyProtocol
     public const string Photo = "photo";
     public const string VerifyPin = "verify-pin";
     public const string Usage = "usage";
+
+    /// <summary>Unknown to a Good Family from before Prevent In-Game Deletes, which also never reports the setting.</summary>
+    public const string VerifyFamilyPin = "verify-family-pin";
     public const string Grant = "grant";
 }
 
@@ -92,6 +95,8 @@ public sealed class FamilyProtocolServer(IFamilyClientStore store)
                 return new FamilyResponse { Photo = await store.GetPhotoAsync(r.ProfileId).ConfigureAwait(false) };
             case FamilyProtocol.VerifyPin:
                 return new FamilyResponse { Verified = await store.VerifyProfilePinAsync(r.ProfileId, r.Pin ?? string.Empty).ConfigureAwait(false) };
+            case FamilyProtocol.VerifyFamilyPin:
+                return new FamilyResponse { Verified = await store.VerifyFamilyPinAsync(r.Pin ?? string.Empty).ConfigureAwait(false) };
             case FamilyProtocol.Usage when r.Usage is not null:
                 return new FamilyResponse { Profile = await store.RecordUsageAsync(r.Usage).ConfigureAwait(false) };
             case FamilyProtocol.Grant when r.Grant is not null:
@@ -119,6 +124,9 @@ public sealed class FamilyProtocolClient(Func<string, string, CancellationToken,
 
     public async Task<bool> VerifyProfilePinAsync(Guid profileId, string pin, CancellationToken cancellationToken = default) =>
         (await SendAsync(FamilyProtocol.VerifyPin, new(FamilyProtocol.Version, ProfileId: profileId, Pin: pin), cancellationToken).ConfigureAwait(false)).Verified;
+
+    public async Task<bool> VerifyFamilyPinAsync(string pin, CancellationToken cancellationToken = default) =>
+        (await SendAsync(FamilyProtocol.VerifyFamilyPin, new(FamilyProtocol.Version, Pin: pin), cancellationToken).ConfigureAwait(false)).Verified;
 
     public async Task<ProfileSummary?> RecordUsageAsync(UsageCheckpoint checkpoint, CancellationToken cancellationToken = default) =>
         (await SendAsync(FamilyProtocol.Usage, new(FamilyProtocol.Version, Usage: checkpoint), cancellationToken).ConfigureAwait(false)).Profile;

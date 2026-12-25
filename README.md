@@ -12,6 +12,7 @@ Good Family is the optional, offline-first family administration app for the Goo
 - [Backup and restore](docs/BACKUP.md) — family identity only.
 - [Screen designs](docs/UI.md) — app and shared game UI wireframes.
 - [Client integration contract](docs/CLIENT-CONTRACT.md) — integration with [Good.Frame](https://github.com/phillipfisher/Good.Frame).
+- [Prevent In-Game Deletes](docs/DELETE-PROTECTION.md): what every game has to add.
 - [Place in the ecosystem](docs/ECOSYSTEM.md): what is shared, settled conflicts and open requests.
 - [Status and evidence](docs/STATUS.md) and the [platform acceptance checks](docs/IMPLEMENTATION.md).
 - [Privacy policy](PRIVACY.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
@@ -20,7 +21,7 @@ Good Family is the optional, offline-first family administration app for the Goo
 
 ## Status
 
-Source preview, version 0.1.0-preview.2 (offline catalog refresh; not released). The app runs on a real iPhone through TestFlight and shares players with Good Pixel there. It is also tested on an Android emulator and on Windows. No package or public release exists. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
+Source preview, package version 0.1.0-preview.3 (not released). The app runs on a real iPhone through TestFlight and shares players with Good Pixel there. It is also tested on an Android emulator and on Windows. No package or public release exists. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
 
 ## Build
 

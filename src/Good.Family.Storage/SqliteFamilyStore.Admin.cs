@@ -40,10 +40,11 @@ public sealed partial class SqliteFamilyStore
                 db.Run(
                     """
                     UPDATE profiles SET name = $name, avatar_kind = $kind, avatar_asset = $asset, pin = $pin, auto_lock = $lock,
-                        weekday_ms = $weekday, weekend_ms = $weekend, revision = $revision
+                        weekday_ms = $weekday, weekend_ms = $weekend, prevent_deletes = $preventDeletes, revision = $revision
                     WHERE id = $id
                     """,
                     ("id", profileId),
+                    ("preventDeletes", edit.PreventInGameDeletes),
                     ("name", edit.Name),
                     ("kind", edit.AvatarKind),
                     ("asset", edit.AvatarAssetId),
@@ -144,6 +145,7 @@ public sealed partial class SqliteFamilyStore
             var profiles = Details(db).Select(p => new BackupProfile(p.Id, p.Name, p.Avatar.Kind, p.Avatar.AssetId, p.Pin, p.AutoLock, p.Archived, p.Combined, p.Games)
             {
                 Photo = db.Blob("SELECT photo FROM profiles WHERE id = $id", ("id", p.Id)),
+                PreventInGameDeletes = p.PreventInGameDeletes,
             }).ToList();
             return new FamilyBackup(settings.FamilyPin, settings.Startup, settings.DefaultProfileId, profiles);
         },
@@ -179,7 +181,7 @@ public sealed partial class SqliteFamilyStore
                         continue;
                     }
 
-                    var edit = new ProfileEdit(p.Name, p.AvatarKind, p.AvatarAssetId, p.Pin, p.AutoLock, p.Combined, p.Games);
+                    var edit = new ProfileEdit(p.Name, p.AvatarKind, p.AvatarAssetId, p.Pin, p.AutoLock, p.Combined, p.Games) { PreventInGameDeletes = p.PreventInGameDeletes };
                     if (exists)
                     {
                         // Update in place so that time already used today still counts.
@@ -187,9 +189,10 @@ public sealed partial class SqliteFamilyStore
                             """
                             UPDATE profiles SET name = $name, avatar_kind = $kind, avatar_asset = $asset, photo = $photo,
                                 photo_revision = $photoRevision, pin = $pin, auto_lock = $lock, archived = $archived,
-                                weekday_ms = $weekday, weekend_ms = $weekend, revision = $revision
+                                weekday_ms = $weekday, weekend_ms = $weekend, prevent_deletes = $preventDeletes, revision = $revision
                             WHERE id = $id
                             """,
+                            ("preventDeletes", p.PreventInGameDeletes),
                             ("id", p.Id),
                             ("name", p.Name),
                             ("kind", p.AvatarKind),
@@ -262,8 +265,8 @@ public sealed partial class SqliteFamilyStore
         var revision = db.Bump();
         db.Run(
             """
-            INSERT INTO profiles (id, position, name, avatar_kind, avatar_asset, photo, photo_revision, pin, auto_lock, archived, weekday_ms, weekend_ms, revision)
-            VALUES ($id, (SELECT coalesce(max(position), 0) + 1 FROM profiles), $name, $kind, $asset, $photo, $photoRevision, $pin, $lock, $archived, $weekday, $weekend, $revision)
+            INSERT INTO profiles (id, position, name, avatar_kind, avatar_asset, photo, photo_revision, pin, auto_lock, archived, weekday_ms, weekend_ms, prevent_deletes, revision)
+            VALUES ($id, (SELECT coalesce(max(position), 0) + 1 FROM profiles), $name, $kind, $asset, $photo, $photoRevision, $pin, $lock, $archived, $weekday, $weekend, $preventDeletes, $revision)
             """,
             ("id", id),
             ("name", edit.Name),
@@ -274,6 +277,7 @@ public sealed partial class SqliteFamilyStore
             ("pin", edit.Pin),
             ("lock", edit.AutoLock),
             ("archived", archived),
+            ("preventDeletes", edit.PreventInGameDeletes),
             ("weekday", edit.Combined.Weekday),
             ("weekend", edit.Combined.Weekend),
             ("revision", revision));
@@ -310,7 +314,7 @@ public sealed partial class SqliteFamilyStore
             .ToLookup(p => p.Id);
         return db.Query(
             """
-            SELECT id, name, avatar_kind, avatar_asset, photo_revision, pin, auto_lock, archived, weekday_ms, weekend_ms, revision
+            SELECT id, name, avatar_kind, avatar_asset, photo_revision, pin, auto_lock, archived, weekday_ms, weekend_ms, revision, prevent_deletes
             FROM profiles ORDER BY position, id
             """,
             r =>
@@ -325,7 +329,10 @@ public sealed partial class SqliteFamilyStore
                     r.GetBoolean(7),
                     new WeeklyAllowance(Db.Span(r, 8), Db.Span(r, 9)),
                     policies[id].ToDictionary(p => p.Game, p => p.Policy, StringComparer.Ordinal),
-                    r.GetInt64(10));
+                    r.GetInt64(10))
+                {
+                    PreventInGameDeletes = r.GetBoolean(11),
+                };
             });
     }
 

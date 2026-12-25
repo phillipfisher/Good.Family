@@ -168,6 +168,26 @@ public enum ExtendOutcome
 
 public sealed record ExtendResult(ExtendOutcome Outcome, TimeSpan RetryAfter = default, TimeSpan? Remaining = null);
 
+public enum DeleteOutcome
+{
+    /// <summary>Go ahead, with this one action only.</summary>
+    Allowed,
+
+    /// <summary>Prevent In-Game Deletes is on. Ask for the Family PIN.</summary>
+    NeedsFamilyPin,
+    WrongPin,
+    RetryLater,
+
+    /// <summary>Prevent In-Game Deletes is on, but no Family PIN exists. A parent has to use Good Family.</summary>
+    NoFamilyPin,
+
+    /// <summary>Nobody is playing any more, or the player was removed.</summary>
+    Unavailable,
+    StoreUnavailable,
+}
+
+public sealed record DeleteResult(DeleteOutcome Outcome, TimeSpan RetryAfter = default);
+
 public sealed record ProfileCard(ProfileSummary Profile, GameProfileInfo Info);
 
 public sealed record PickerModel(IReadOnlyList<ProfileCard> Cards, bool CanExtendTime, StoreMode Mode)

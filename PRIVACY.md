@@ -5,7 +5,7 @@
 Good Family manages players, PINs and time limits for Good Games titles on one device. It has no accounts, ads, purchases, subscriptions, analytics or trackers. Nothing about your family is sent to the developer or to anyone else.
 
 ## 1. Data that stays on your device
-- **Profiles:** names, avatars, photos, PINs, lock settings, allowed games and time limits.
+- **Profiles:** names, avatars, photos, PINs, lock and delete protection settings, allowed games and time limits.
 - **Playtime:** only what today's limits need. Older days are removed. There is no history or report.
 - **Who can read it:** Good Games titles from the same developer on the same device use this data to show players and apply your rules. PINs are stored as readable text. Good Family is a household convenience, not a security product.
 - **Photos:** you pick one picture at a time with the system picker. Only a small square version is kept, without location or other metadata.

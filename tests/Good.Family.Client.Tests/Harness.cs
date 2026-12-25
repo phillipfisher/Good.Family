@@ -49,7 +49,7 @@ internal sealed class Device : IAsyncDisposable
     public async Task EditAsync(Guid id, Func<ProfileEdit, ProfileEdit> change)
     {
         var p = (await Admin.GetOverviewAsync()).Profiles.Single(x => x.Id == id);
-        await Admin.UpdateProfileAsync(id, change(new ProfileEdit(p.Name, p.Avatar.Kind, p.Avatar.AssetId, p.Pin, p.AutoLock, p.Combined, p.Games)), p.Revision);
+        await Admin.UpdateProfileAsync(id, change(new ProfileEdit(p.Name, p.Avatar.Kind, p.Avatar.AssetId, p.Pin, p.AutoLock, p.Combined, p.Games) { PreventInGameDeletes = p.PreventInGameDeletes }), p.Revision);
     }
 
     public async ValueTask DisposeAsync()

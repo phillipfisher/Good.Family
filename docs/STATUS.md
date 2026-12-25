@@ -1,6 +1,6 @@
 # Implementation status
 
-Source version 0.1.0-preview.2, 24 December 2026. No public release or published package; existing TestFlight build evidence below predates this catalog-only change.
+Source version 0.1.0-preview.3, 24 December 2026. No public release or published package; existing TestFlight build evidence below predates this catalog-only change.
 
 | Phase | State |
 |---|---|
@@ -16,6 +16,19 @@ Source version 0.1.0-preview.2, 24 December 2026. No public release or published
 Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0 at `34ac672` and Good.Frame at `2f61f63`; see [ECOSYSTEM.md](ECOSYSTEM.md).
 
 ## Evidence
+
+**Prevent In-Game Deletes, 24 Dec 2026** (packages 0.1.0-preview.3, schema 2)
+
+| Check | Result |
+|---|---|
+| Automated: 152 tests, including the new setting, the one-time Family PIN, a failing store and standalone play; Good.Frame's 19 tests, in a copy pinned to preview.3 | Pass |
+| Frozen version 1 database and backup open with the setting off; frozen version 2 pair added | Pass |
+| The preview.1 library that Good Pixel ships reads, edits and adds profiles in a version 2 database without losing the setting, and reads a version 2 backup | Pass |
+| Android emulator: editor switch with its warning, then a reset button in a Good.Frame sample: free when off, explained without a Family PIN, wrong PIN refused, right PIN allows one reset, next one asks again, system back cancels, archiving the player closes the prompt without a reset | Pass |
+| iOS and Windows | Compile only; the new screens have not been run there |
+| Real games | None asks yet. Good.Frame must pin preview.3 and each game must follow [DELETE-PROTECTION.md](DELETE-PROTECTION.md) |
+
+The App Store pictures of the profile editor predate the new switch.
 
 **App Store listing follow-up, 24 Dec 2026:** [metadata and screenshots](https://github.com/phillipfisher/Good.Family/actions/runs/51724395164) succeeded: Apple verified supported age-rating fields, processed and verified all eight iPhone (1320×2868) and eight iPad 13-inch (2064×2752) placements, and retained the earlier verified text/contact/URLs. The same run has a separate pending job that waits for and attaches a processed 1.0.0 build. [Commerce readiness](https://github.com/phillipfisher/Good.Family/actions/runs/51724796860) reported an existing base territory with no readable manual prices and no configured availability; no price/availability changes were made. Owner should confirm Free, select intended territories, check app privacy and applicable declarations, and verify the processed build before submitting. App Store Connect ID 6851855875.
 

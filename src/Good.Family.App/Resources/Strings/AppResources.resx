@@ -246,7 +246,7 @@ List version {2}</value>
     <value>Digits only, any length. Leave blank to turn it off. It is stored as readable text and anyone who can open this app can see it.</value>
   </data>
   <data name="FamilyPinIntro" xml:space="preserve">
-    <value>With a Family PIN, a parent can add extra playtime for today from inside a game. It does nothing else: it doesn't unlock profiles, allow blocked games or change everyday limits.</value>
+    <value>With a Family PIN, a parent can add extra playtime for today from inside a game, or allow one delete for a player with Prevent In-Game Deletes. It does nothing else: it doesn't unlock profiles, allow blocked games or change everyday limits.</value>
   </data>
   <data name="FamilyPinOff" xml:space="preserve">
     <value>The Family PIN is off.</value>
@@ -361,6 +361,18 @@ List version {2}</value>
   </data>
   <data name="PositionPhoto" xml:space="preserve">
     <value>Position the photo</value>
+  </data>
+  <data name="PreventDeletes" xml:space="preserve">
+    <value>Prevent In-Game Deletes</value>
+  </data>
+  <data name="PreventDeletesHint" xml:space="preserve">
+    <value>Games ask for the Family PIN before this player can delete or reset progress. Needs a game version that supports it.</value>
+  </data>
+  <data name="PreventDeletesNeedsPin" xml:space="preserve">
+    <value>There is no Family PIN yet. Set one from the home page, or nobody can allow a delete in a game.</value>
+  </data>
+  <data name="SummaryDeletesOff" xml:space="preserve">
+    <value>deletes protected</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privacy</value>

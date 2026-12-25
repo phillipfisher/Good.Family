@@ -52,6 +52,9 @@ public interface IFamilyClientStore
     /// <summary>Records usage once per session and sequence. Returns the current profile, or null when it was deleted.</summary>
     Task<ProfileSummary?> RecordUsageAsync(UsageCheckpoint checkpoint, CancellationToken cancellationToken = default);
 
+    /// <summary>False for a wrong PIN and also when no Family PIN is set.</summary>
+    Task<bool> VerifyFamilyPinAsync(string pin, CancellationToken cancellationToken = default);
+
     Task<GrantResult> GrantWithFamilyPinAsync(Guid profileId, string gameId, string familyPin, TimeGrant grant, CancellationToken cancellationToken = default);
 }
 

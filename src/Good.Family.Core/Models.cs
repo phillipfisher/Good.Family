@@ -67,6 +67,9 @@ public sealed record ProfileSummary(
     TimeSpan? GameRemaining,
     long Revision)
 {
+    /// <summary>True when this player needs the Family PIN before a game deletes or resets progress. Off by default.</summary>
+    public bool PreventInGameDeletes { get; init; }
+
     /// <summary>The smaller finite allowance, or null when nothing limits play.</summary>
     public TimeSpan? Remaining => PolicyEvaluator.Min(CombinedRemaining, GameRemaining);
 }
@@ -129,6 +132,9 @@ public sealed record ProfileEdit(
     /// <summary>New photo bytes, or null to keep the stored photo.</summary>
     public byte[]? NewPhoto { get; init; }
 
+    /// <summary>Games ask for the Family PIN before they delete or reset this player's progress.</summary>
+    public bool PreventInGameDeletes { get; init; }
+
     public static ProfileEdit CreateNew(string name = "") => new(
         name,
         AvatarKind.Illustration,
@@ -148,7 +154,10 @@ public sealed record ProfileDetails(
     bool Archived,
     WeeklyAllowance Combined,
     IReadOnlyDictionary<string, GamePolicy> Games,
-    long Revision);
+    long Revision)
+{
+    public bool PreventInGameDeletes { get; init; }
+}
 
 public sealed record FamilySettings(string? FamilyPin, StartupBehavior Startup, Guid? DefaultProfileId);
 

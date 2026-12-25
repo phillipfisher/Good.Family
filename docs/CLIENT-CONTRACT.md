@@ -29,6 +29,10 @@ Separate profile-authenticated state and foreground play session. Maintain game-
 
 Use versioned types and backward-compatible package updates; explicitly describe supported older provider/schema versions. Family library must not reference Good.Frame. Include package metadata, example host, quick-start usage, local feed packaging and deterministic test fixtures. Use stable game IDs defined by Good.Frame catalog. Provide a migration guide for existing games without modifying them during initial vertical slice.
 
+## Prevent In-Game Deletes
+
+Every game must call `FamilyDeleteGuard.AllowAsync` (or `FamilyClient.RequestDeleteAsync`) before it deletes, resets or replaces a player's progress, and must keep those buttons visible. A protected player then needs the Family PIN for that one action. Rules, code and a test list: [DELETE-PROTECTION.md](DELETE-PROTECTION.md).
+
 ## Error behavior
 
 Store absence on Android has intentional standalone mode; all other store failures must be surfaced separately. A missing/corrupt/too-new database must not be interpreted as an empty family. UI should explain unavailable controls, retry or open Good Family. Do not force app installation on iOS/Windows shared mode; Android fallback documented. Validate entitlement/signature/package identity on real platform builds.
