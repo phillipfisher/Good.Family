@@ -26,7 +26,8 @@ Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0
 | The preview.1 library that Good Pixel ships reads, edits and adds profiles in a version 2 database without losing the setting, and reads a version 2 backup | Pass |
 | Android emulator: editor switch with its warning, then a reset button in a Good.Frame sample: free when off, explained without a Family PIN, wrong PIN refused, right PIN allows one reset, next one asks again, system back cancels, archiving the player closes the prompt without a reset | Pass |
 | iOS and Windows | Compile only; the new screens have not been run there |
-| Real games | None asks yet. Good.Frame must pin preview.3 and each game must follow [DELETE-PROTECTION.md](DELETE-PROTECTION.md) |
+| Good Pixel with preview.3 on the Android emulator: Restart, Delete and Clear completed artwork ask; a wrong PIN and Back keep the artwork; the right PIN leads to the game's own confirmation, checked for Restart and Clear completed | Pass |
+| Other games | None asks yet; see [DELETE-PROTECTION.md](DELETE-PROTECTION.md) |
 
 The App Store pictures of the profile editor predate the new switch.
 

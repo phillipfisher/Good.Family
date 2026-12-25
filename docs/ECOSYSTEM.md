@@ -29,7 +29,6 @@ Nothing here was changed from this repository.
 - **Good.Frame:** correct the same license metadata in `Directory.Build.props`; update `CLAUDE.md`, which still starts at phase 1; record the real iPhone test in `docs/STATUS.md`.
 - **Good.Games:** update the Good Family and Good Pixel rows in `docs/ROADMAP.md` with the iPhone test.
 - **GoodPixel:** mention shared players, PINs and play time in `PRIVACY.md`; check whether picked photos and backups also stay in the Android cache, as they did here.
-- **Good.Frame:** pin `Good.Family.Client` 0.1.0-preview.3 (`GoodFamilyVersion` and `eng/good-family.ref`), raise its own version, link [DELETE-PROTECTION.md](DELETE-PROTECTION.md) from its quick start, and add a reset button to a sample. Its job in this repository's CI fails until then, because the pin is exact.
 - **Good.Games:** name Prevent In-Game Deletes in `docs/FAMILY-INTEGRATION.md` and the release checklist, so that every game brief includes it.
-- **GoodPixel and every other game:** adopt the new packages and call `FamilyDeleteGuard` before each delete, reset, "clear completed" and replacing restore. Until then a game ignores the setting.
+- **Every other game:** adopt Good.Frame 0.1.0-preview.3 or later and call `FamilyDeleteGuard` before each action that destroys progress. Good.Frame and GoodPixel did this on 24 December 2026; until a game does, it ignores the setting.
 - **Every Android app:** choose one signing key before the first Google Play upload.
