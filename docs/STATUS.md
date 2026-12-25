@@ -46,7 +46,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **Real iPhone, 24 Dec 2026:** the owner installed Good Family 0.1.0 (1.2) and Good Pixel 1.0.2 (10.2) from TestFlight and reported that everything worked. They had been asked to check kept progress, the same players in both apps, switching players, a short time limit and a PIN. The device model and iOS version were not recorded.
 
-**Good.Games alignment, 24 Dec 2026** (after TestFlight build 1.2, not uploaded yet)
+**Good.Games alignment, 24 Dec 2026** (after TestFlight build 1.2)
 
 | Check | Result |
 |---|---|
@@ -57,7 +57,8 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 | Avatar and photo double tap keeps the editor open; no backup or photo copy stays in the cache, including copies left by the previous version | Pass |
 | Unfolded and phone-sized screens, 130% text on the home and settings pages, light and dark, also switched live | Pass |
 | Windows 11, unpackaged, development store: existing database opens, home and settings show | Pass |
-| iOS | Compiles for the simulator. This change has not run on iOS yet |
+| iOS simulator in CI: launches, keeps running and creates the shared store in the App Group | Pass. Screens not tapped through |
+| iOS TestFlight 0.1.0 (2.1): signed and accepted by App Store Connect | Uploaded. Not yet tried on an iPhone |
 
 ## Not verified
 
