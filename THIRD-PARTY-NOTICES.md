@@ -23,6 +23,6 @@ Used only for tests and tools, not shipped: xUnit v3, Microsoft.Extensions.TimeP
 | Asset | Origin | Status |
 |---|---|---|
 | `art/avatars/*.svg` (32 avatars) and the PNG files rendered from them by `tools/RenderArt` | Drawn as SVG for this project by Claude Code, December 2026 | In test builds; not formally approved |
-| `src/Good.Family.App/Resources/AppIcon`, `Resources/Splash` | Drawn as SVG for this project by Claude Code, December 2026 | In test builds; to be replaced once a Good Games icon is approved |
+| `src/Good.Family.App/Resources/AppIcon`, `Resources/Splash` | Copied unchanged from [Good.Games](https://github.com/phillipfisher/Good.Games) `34ac672`, `assets/icons/candidates/good-family/appicon.svg` and `appiconfg.svg` | Chosen by the owner on 24 December 2026 |
 
 No third-party art, fonts or sounds are bundled.

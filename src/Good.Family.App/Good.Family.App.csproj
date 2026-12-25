@@ -35,8 +35,8 @@
     <UseRidGraph>false</UseRidGraph>
   </PropertyGroup>
   <ItemGroup>
-    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.62" Color="#24694A" />
-    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FAF7F0" BaseSize="160,160" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.62" Color="#0B0F4A" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0B0F4A" BaseSize="160,160" />
   </ItemGroup>
   <!-- Text for translation, with a typed accessor, as in Good Pixel. -->
   <ItemGroup>

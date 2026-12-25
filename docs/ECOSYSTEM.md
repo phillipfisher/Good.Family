@@ -16,7 +16,7 @@ Reviewed 24 December 2026 against Good.Games 1.0.0 (`34ac672`), Good.Frame (`2f6
 
 | Conflict | Resolution |
 |---|---|
-| Good.Games wants icons with the dark blue and purple look (`docs/BRAND.md`), but its Good Family icon is an unapproved candidate that may not ship | The current green icon stays until the owner approves one |
+| Good Family had its own green icon, while Good.Games wants the dark blue and purple look (`docs/BRAND.md`) | The owner chose the Good.Games Good Family icon on 24 December 2026; its two layers are copied unchanged |
 | Good.Games lists Good Draw as a product; Good.Frame's catalog does not have it (`docs/CATALOG.md`) | Not added here. Good.Frame decides, and Good Family then shows it after its next refresh |
 | `CLAUDE.md` still described the first build phases | Rewritten for a released test app |
 | `LICENSE` is AGPL-3.0, but the package metadata said GPL-3.0 | Metadata corrected to AGPL-3.0-only |
@@ -27,6 +27,6 @@ Reviewed 24 December 2026 against Good.Games 1.0.0 (`34ac672`), Good.Frame (`2f6
 Nothing here was changed from this repository.
 
 - **Good.Frame:** correct the same license metadata in `Directory.Build.props`; decide on `good-draw`; update `CLAUDE.md`, which still starts at phase 1; record the real iPhone test in `docs/STATUS.md`.
-- **Good.Games:** approve or reject the Good Family icon; update the Good Family and Good Pixel rows in `docs/ROADMAP.md` with the iPhone test.
+- **Good.Games:** mark the Good Family icon as approved in `docs/BRAND.md` and the candidates README; update the Good Family and Good Pixel rows in `docs/ROADMAP.md` with the iPhone test.
 - **GoodPixel:** mention shared players, PINs and play time in `PRIVACY.md`; check whether picked photos and backups also stay in the Android cache, as they did here.
 - **Every Android app:** choose one signing key before the first Google Play upload.
