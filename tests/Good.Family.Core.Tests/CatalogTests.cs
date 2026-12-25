@@ -19,7 +19,8 @@ public class CatalogTests
         Assert.Contains(catalog.Games, g => g is { Id: "good-pixel", Status: GameStatus.Released });
         Assert.Contains(catalog.Games, g => g is { Id: "good-draw", Status: GameStatus.Planned });
         Assert.DoesNotContain(catalog.Games, g => g.Id == "good-family");
-        Assert.True(catalog.Revision >= 2);
+        Assert.True(catalog.Revision >= 3);
+        Assert.Contains(catalog.Games, g => g is { Id: "good-puzzles", Status: GameStatus.Planned, Description: "Sliding picture and numbered puzzles, and traditional jigsaw puzzles." });
         Assert.All(catalog.Games.Where(g => g.Id != "good-pixel"), g => Assert.Equal(GameStatus.Planned, g.Status));
     }
 

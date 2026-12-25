@@ -1,6 +1,6 @@
 # Implementation status
 
-Source version 0.1.0-preview.3, 24 December 2026. No public release or published package; existing TestFlight build evidence below predates this catalog-only change.
+Source version 0.1.0-preview.4, 25 December 2026. No public release or published package; existing TestFlight build evidence below predates this catalog-only change.
 
 | Phase | State |
 |---|---|
@@ -16,6 +16,8 @@ Source version 0.1.0-preview.3, 24 December 2026. No public release or published
 Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0 at `34ac672` and Good.Frame at `2f61f63`; see [ECOSYSTEM.md](ECOSYSTEM.md).
 
 ## Evidence
+
+**Good Puzzles catalog correction, 25 Dec 2026:** the owner corrected the description to sliding picture/number puzzles and traditional jigsaw puzzles. The bundled snapshot was copied by `eng/sync-catalog.sh` from Good.Frame revision 3 at `26d85e4a6d8268f494adee5cffb8c75a09cb9afc`; the script and `--check` passed. IDs, statuses, database schema and delete-protection implementation are unchanged. Source packages advance to 0.1.0-preview.4 because Good.Family.Core embeds the catalog; previous preview package versions remain immutable. Regression assertion and .NET builds require CI (no SDK in this workspace). App marketing version is unchanged; no upload or package publication.
 
 **Prevent In-Game Deletes, 24 Dec 2026** (packages 0.1.0-preview.3, schema 2)
 

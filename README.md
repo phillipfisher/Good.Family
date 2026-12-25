@@ -21,7 +21,7 @@ Good Family is the optional, offline-first family administration app for the Goo
 
 ## Status
 
-Source preview, package version 0.1.0-preview.3 (not released). The app runs on a real iPhone through TestFlight and shares players with Good Pixel there. It is also tested on an Android emulator and on Windows. No package or public release exists. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
+Source preview, package version 0.1.0-preview.4 (not released). The app runs on a real iPhone through TestFlight and shares players with Good Pixel there. It is also tested on an Android emulator and on Windows. No package or public release exists. [docs/STATUS.md](docs/STATUS.md) lists the evidence and what is not verified yet.
 
 ## Build
 

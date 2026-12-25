@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "games": [
     {
       "id": "good-pixel",
@@ -41,7 +41,7 @@
     {
       "id": "good-puzzles",
       "name": "Good Puzzles",
-      "description": "A collection of related puzzles, initially magic squares and jigsaw puzzles.",
+      "description": "Sliding picture and numbered puzzles, and traditional jigsaw puzzles.",
       "status": "planned"
     },
     {

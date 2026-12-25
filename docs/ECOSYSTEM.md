@@ -17,7 +17,7 @@ Reviewed 24 December 2026 against Good.Games 1.0.0 (`34ac672`), Good.Frame (`2f6
 | Conflict | Resolution |
 |---|---|
 | Good Family had its own green icon, while Good.Games wants the dark blue and purple look (`docs/BRAND.md`) | The owner chose the Good.Games Good Family icon on 24 December 2026; its two layers are copied unchanged |
-| Good.Games lists Good Draw as a product; Good.Frame's catalog does not have it (`docs/CATALOG.md`) | Resolved: owner approved Good Draw in Good.Frame catalog revision 2; the bundled copy now includes planned `good-draw` and online refresh uses the same source. |
+| Good.Games lists Good Draw as a product; Good.Frame's catalog does not have it (`docs/CATALOG.md`) | Resolved: owner approved Good Draw in Good.Frame catalog revision 2; the bundled copy includes planned `good-draw` and online refresh uses the same source. Revision 3 corrects Good Puzzles to sliding and jigsaw puzzles; the bundled snapshot is synchronized. |
 | `CLAUDE.md` still described the first build phases | Rewritten for a released test app |
 | `LICENSE` is AGPL-3.0, but the package metadata said GPL-3.0 | Metadata corrected to AGPL-3.0-only |
 | UI colors: Good.Games previously had approved icon colors only | Resolved by owner-approved shared UI palette, native typography and component style in Good.Games; adopting them in existing screens is a separate app implementation task. |
