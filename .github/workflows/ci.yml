@@ -31,6 +31,8 @@ jobs:
       - run: dotnet test --project tests/Good.Family.Core.Tests
       - run: dotnet test --project tests/Good.Family.Storage.Tests
       - run: dotnet test --project tests/Good.Family.Client.Tests
+      - name: Screenshot Maker checks
+        run: python3 .github/scripts/good-games/test_capture.py
 
   good-frame:
     name: Good.Frame with these packages

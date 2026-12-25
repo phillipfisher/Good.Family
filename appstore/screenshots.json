@@ -1,0 +1,14 @@
+{
+  "app": "Good Family",
+  "slogan": "Good games. No ads. No strings attached.",
+  "screens": [
+    { "id": "01-family", "headline": "Your whole family in one place" },
+    { "id": "02-profile", "headline": "A profile for every player" },
+    { "id": "03-avatars", "headline": "Pick a friendly face" },
+    { "id": "04-limits", "headline": "Set weekday and weekend time" },
+    { "id": "05-games", "headline": "Choose the games they play" },
+    { "id": "06-extra-time", "headline": "Give a little extra time today" },
+    { "id": "07-family-pin", "headline": "Add time in a game with a PIN" },
+    { "id": "08-backup", "headline": "Back up your family" }
+  ]
+}

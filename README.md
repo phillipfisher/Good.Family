@@ -38,4 +38,12 @@ Games should use [Good.Frame](https://github.com/phillipfisher/Good.Frame) rathe
 
 The **iOS TestFlight** action signs the app and uploads it to App Store Connect. It runs only when started by hand from `main` with the confirmation box ticked. It needs an App Store Connect app record for `com.phillipfisher.goodfamily`, and a provisioning profile that includes the App Group `group.com.phillipfisher.goodgames`. The repository secrets have the same names as in GoodPixel.
 
+## Screenshot Maker
+
+The **Screenshot Maker** action photographs the real app on a fresh large iPhone and a fresh 13-inch iPad simulator, and puts each picture into the approved Good Games layout. Start it by hand from any branch. It uses an invented family, needs no Apple account or secrets, and uploads nothing to Apple.
+
+Download `app-store-screenshots-iphone-…` and `app-store-screenshots-ipad-13-…` from the run. `raw/` holds the untouched captures, `store/` the pictures for the App Store, and `capture.json` the source commit, device, sizes and hashes. Use them only when the run passed, and look at each one first. Chosen pictures go into `appstore/assets/iphone` and `appstore/assets/ipad` with a note of where they came from.
+
+The screens and headlines are listed in `appstore/screenshots.json`; the steps are in `.github/scripts/good-games/capture.py`. The workflow itself comes from [Good.Games](https://github.com/phillipfisher/Good.Games/blob/main/docs/APPLE-WORKFLOWS.md), pinned to an exact commit.
+
 Good Family manages convenience-based household restrictions, not a hardened security boundary. PINs and portable backups are intentionally readable. There is no online account, telemetry, advertising, purchase, subscription or cross-device synchronization.

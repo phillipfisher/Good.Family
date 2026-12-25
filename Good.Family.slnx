@@ -12,5 +12,6 @@
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/RenderArt/RenderArt.csproj" />
+    <Project Path="tools/StoreScreenshots/StoreScreenshots.csproj" />
   </Folder>
 </Solution>

@@ -15,6 +15,7 @@ Good.Games, Good.Frame and the games are read-only from here unless the owner as
 ```bash
 dotnet test --project tests/Good.Family.Core.Tests      # also .Storage.Tests and .Client.Tests
 bash eng/sync-catalog.sh --check
+python3 .github/scripts/good-games/test_capture.py      # Screenshot Maker, without a Mac
 dotnet build src/Good.Family.App -f net11.0-android     # also net11.0-ios and, on Windows, net11.0-windows10.0.19041.0
 ```
 
