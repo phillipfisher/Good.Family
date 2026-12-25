@@ -3,28 +3,29 @@
     x:Class="Good.Family.App.Pages.BackupPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Backup &amp; Restore">
+    xmlns:s="clr-namespace:Good.Family.App.Resources.Strings"
+    Title="{x:Static s:AppResources.BackupAndRestore}">
     <ScrollView>
         <VerticalStackLayout Padding="20" MaximumWidthRequest="640" Spacing="14">
-            <Label Text="A backup holds every profile, avatar, PIN and limit, so you can move your family to another device or recover it." />
-            <Label TextColor="{DynamicResource FamilyDanger}" Text="Anyone who opens the file can read the PINs and see the photos. It isn't encrypted, so choose where you keep it." />
-            <Label Style="{StaticResource Hint}" Text="Saved games are not included. They stay inside each game and reconnect when the same profiles are restored." />
-            <Button AutomationId="export-backup" Clicked="OnExport" Style="{StaticResource FamilyPrimary}" Text="Make a backup" />
-            <Button AutomationId="import-backup" Clicked="OnImport" Style="{StaticResource FamilySecondary}" Text="Restore from a backup" />
+            <Label Text="{x:Static s:AppResources.BackupIntro}" />
+            <Label TextColor="{DynamicResource FamilyDanger}" Text="{x:Static s:AppResources.BackupWarning}" />
+            <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.BackupSavedGames}" />
+            <Button AutomationId="export-backup" Clicked="OnExport" Style="{StaticResource FamilyPrimary}" Text="{x:Static s:AppResources.MakeBackup}" />
+            <Button AutomationId="import-backup" Clicked="OnImport" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.RestoreFromBackup}" />
 
             <VerticalStackLayout x:Name="RestorePanel" Margin="0,12,0,0" IsVisible="False" Spacing="10">
-                <Label Style="{StaticResource Heading}" Text="Restore" />
+                <Label Style="{StaticResource Heading}" Text="{x:Static s:AppResources.Restore}" />
                 <Label x:Name="PreviewLabel" />
-                <RadioButton x:Name="Merge" CheckedChanged="OnMode" Content="Add to this family" GroupName="mode" IsChecked="True" />
-                <RadioButton x:Name="ReplaceAll" AutomationId="mode-replace" Content="Replace this family" GroupName="mode" />
+                <RadioButton x:Name="Merge" CheckedChanged="OnMode" Content="{x:Static s:AppResources.RestoreMerge}" GroupName="mode" IsChecked="True" />
+                <RadioButton x:Name="ReplaceAll" AutomationId="mode-replace" Content="{x:Static s:AppResources.RestoreReplace}" GroupName="mode" />
                 <VerticalStackLayout x:Name="ConflictPanel" Spacing="6">
                     <Label x:Name="ConflictLabel" />
-                    <RadioButton x:Name="KeepExisting" CheckedChanged="OnMode" Content="Keep what's on this device" GroupName="conflict" IsChecked="True" />
-                    <RadioButton x:Name="UseBackup" AutomationId="conflict-backup" Content="Use the backup" GroupName="conflict" />
+                    <RadioButton x:Name="KeepExisting" CheckedChanged="OnMode" Content="{x:Static s:AppResources.ConflictKeep}" GroupName="conflict" IsChecked="True" />
+                    <RadioButton x:Name="UseBackup" AutomationId="conflict-backup" Content="{x:Static s:AppResources.ConflictUseBackup}" GroupName="conflict" />
                 </VerticalStackLayout>
                 <Label x:Name="EffectLabel" Style="{StaticResource Hint}" />
-                <Button AutomationId="confirm-restore" Clicked="OnRestore" Style="{StaticResource FamilyPrimary}" Text="Restore" />
-                <Button Clicked="OnCancel" Style="{StaticResource FamilySecondary}" Text="Cancel" />
+                <Button AutomationId="confirm-restore" Clicked="OnRestore" Style="{StaticResource FamilyPrimary}" Text="{x:Static s:AppResources.Restore}" />
+                <Button Clicked="OnCancel" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.Cancel}" />
             </VerticalStackLayout>
             <Label x:Name="StatusLabel" AutomationId="backup-status" />
         </VerticalStackLayout>

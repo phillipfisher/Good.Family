@@ -18,4 +18,12 @@ public class MainActivity : MauiAppCompatActivity
         base.OnActivityResult(requestCode, resultCode, data);
         BackupDestination.OnActivityResult(requestCode, resultCode, data);
     }
+
+    public override void OnConfigurationChanged(Android.Content.Res.Configuration newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+
+        // The activity survives a switch between light and dark, so the bar behind the status icons has to be recolored here.
+        FindViewById(Resource.Id.navigationlayout_appbar)?.SetBackgroundColor(new Android.Graphics.Color(GetColor(Resource.Color.colorPrimary)));
+    }
 }

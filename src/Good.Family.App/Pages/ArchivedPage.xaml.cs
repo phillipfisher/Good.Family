@@ -19,7 +19,7 @@ public partial class ArchivedPage : ContentPage
         Items.Children.Clear();
         foreach (var profile in archived)
         {
-            Items.Children.Add(MemberCard.Build(_services, profile, "Restore or delete", () => ChooseAsync(profile)));
+            Items.Children.Add(MemberCard.Build(_services, profile, AppResources.RestoreOrDelete, () => ChooseAsync(profile)));
         }
 
         EmptyLabel.IsVisible = archived.Count == 0;
@@ -27,14 +27,13 @@ public partial class ArchivedPage : ContentPage
 
     private async Task ChooseAsync(ProfileDetails profile)
     {
-        const string Restore = "Restore";
-        const string Delete = "Permanently delete";
-        var choice = await DisplayActionSheetAsync(profile.Name, "Cancel", Delete, Restore);
-        if (choice == Restore)
+        var (restore, delete) = (AppResources.Restore, AppResources.PermanentlyDelete);
+        var choice = await DisplayActionSheetAsync(profile.Name, AppResources.Cancel, delete, restore);
+        if (choice == restore)
         {
             await this.TryAsync(() => _services.Store.SetArchivedAsync(profile.Id, false));
         }
-        else if (choice == Delete && await DeleteConfirmation.AskAsync(this, profile))
+        else if (choice == delete && await DeleteConfirmation.AskAsync(this, profile))
         {
             await this.TryAsync(() => _services.Store.DeleteProfileAsync(profile.Id));
         }

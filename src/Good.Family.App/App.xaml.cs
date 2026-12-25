@@ -1,4 +1,5 @@
 using Good.Family.App.Pages;
+using Good.Family.App.Services;
 using Good.Family.Client;
 using Good.Family.Core;
 
@@ -13,12 +14,13 @@ public partial class App : Application
         _services = services;
         InitializeComponent();
         FamilyTheme.Default.Apply(this);
+        TemporaryFiles.ClearAll();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var home = new HomePage(_services);
-        var window = new Window(new NavigationPage(home)) { Title = "Good Family" };
+        var window = new Window(new NavigationPage(home)) { Title = AppResources.AppName };
         window.Resumed += (_, _) =>
         {
             _ = home.RefreshAsync();

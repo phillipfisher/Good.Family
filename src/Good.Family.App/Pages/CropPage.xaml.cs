@@ -13,6 +13,7 @@ public partial class CropPage : ContentPage
     private SKPoint _center;
     private SKPoint _panStart;
     private float _viewSide = 1;
+    private bool _closing;
 
     public CropPage(SKBitmap photo, Func<byte[], Task> confirmed)
     {
@@ -82,10 +83,23 @@ public partial class CropPage : ContentPage
 
     private async void OnConfirm(object? sender, EventArgs e)
     {
+        if (_closing)
+        {
+            return; // Confirming closes two pages; a second tap would close the editor as well.
+        }
+
+        _closing = true;
         var square = Square;
         var bytes = await Task.Run(() => PhotoNormalizer.Crop(_photo, square));
         await _confirmed(bytes);
     }
 
-    private async void OnCancel(object? sender, EventArgs e) => await Navigation.PopModalAsync();
+    private async void OnCancel(object? sender, EventArgs e)
+    {
+        if (!_closing)
+        {
+            _closing = true;
+            await Navigation.PopModalAsync();
+        }
+    }
 }

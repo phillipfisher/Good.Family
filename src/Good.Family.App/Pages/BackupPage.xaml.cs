@@ -31,50 +31,60 @@ public partial class BackupPage : ContentPage
     private async void OnExport(object? sender, EventArgs e) => await this.TryAsync(async () =>
     {
         StatusLabel.Text = string.Empty;
-        var folder = Path.Combine(FileSystem.Current.CacheDirectory, "backup");
-        if (Directory.Exists(folder))
-        {
-            Directory.Delete(folder, true); // Never leave readable PINs behind from an earlier export.
-        }
-
-        Directory.CreateDirectory(folder);
+        var folder = TemporaryFiles.NewExportFolder();
         var now = DateTimeOffset.Now;
-        var path = Path.Combine(folder, $"Good Family {now:yyyy-MM-dd HHmm}{BackupFile.Extension}");
+        var path = Path.Combine(folder, FormattableString.Invariant($"Good Family {now:yyyy-MM-dd HHmm}{BackupFile.Extension}"));
         var family = await _services.Store.ExportAsync();
-        await using (var stream = File.Create(path))
+        bool saved;
+        try
         {
-            await BackupFile.WriteAsync(family, stream, now);
-        }
+            await using (var stream = File.Create(path))
+            {
+                await BackupFile.WriteAsync(family, stream, now);
+            }
 
-        var saved = await BackupDestination.SaveAsync(path);
+            saved = await BackupDestination.SaveAsync(path);
+        }
+        finally
+        {
 #if !IOS
-        Directory.Delete(folder, true); // iOS may still be reading it after the share sheet closes.
-        Report(saved ? $"Backup saved with {Count(family.Profiles.Count)}." : "No backup was saved.");
+            TemporaryFiles.ClearExports(); // iOS may still be reading it after the share sheet closes.
+#endif
+        }
+#if !IOS
+        Report(saved ? Labels.Format(AppResources.BackupSaved, Count(family.Profiles.Count)) : AppResources.BackupNotSaved);
 #else
-        Report(saved ? "Check that the backup is where you chose to save it." : string.Empty);
+        Report(saved ? AppResources.BackupCheck : string.Empty);
 #endif
     });
 
     private async void OnImport(object? sender, EventArgs e) => await this.TryAsync(async () =>
     {
         StatusLabel.Text = string.Empty;
-        if (await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Choose a Good Family backup", FileTypes = BackupType }) is not { } file)
+        if (await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = AppResources.ChooseBackup, FileTypes = BackupType }) is not { } file)
         {
             return;
         }
 
-        await using var source = await file.OpenReadAsync();
         using var memory = new MemoryStream();
-        var buffer = new byte[64 * 1024];
-        int read;
-        while ((read = await source.ReadAsync(buffer)) > 0)
+        try
         {
-            if (memory.Length + read > BackupFile.MaxFileBytes)
+            await using var source = await file.OpenReadAsync();
+            var buffer = new byte[64 * 1024];
+            int read;
+            while ((read = await source.ReadAsync(buffer)) > 0)
             {
-                throw new BackupFormatException("This backup is too large.");
-            }
+                if (memory.Length + read > BackupFile.MaxFileBytes)
+                {
+                    throw new BackupFormatException(AppResources.BackupTooLarge);
+                }
 
-            memory.Write(buffer, 0, read);
+                memory.Write(buffer, 0, read);
+            }
+        }
+        finally
+        {
+            TemporaryFiles.Forget(file);
         }
 
         memory.Position = 0;
@@ -100,28 +110,38 @@ public partial class BackupPage : ContentPage
         var added = _backup.Profiles.Count - matching;
         var removed = here.Except(_backup.Profiles.Select(p => p.Id)).Count();
         var archived = _backup.Profiles.Count(p => p.Archived);
-        PreviewLabel.Text = $"The backup has {Count(_backup.Profiles.Count)}{(archived > 0 ? $", {archived} archived" : string.Empty)}: {string.Join(", ", _backup.Profiles.Select(p => p.Name))}.";
+        var names = string.Join(", ", _backup.Profiles.Select(p => p.Name));
+        PreviewLabel.Text = archived > 0
+            ? Labels.Format(AppResources.BackupContentsArchived, Count(_backup.Profiles.Count), archived, names)
+            : Labels.Format(AppResources.BackupContents, Count(_backup.Profiles.Count), names);
         ConflictPanel.IsVisible = Merge.IsChecked;
-        ConflictLabel.Text = matching > 0
-            ? $"{Count(matching)} in the backup {(matching == 1 ? "is" : "are")} already here. For matching profiles, the Family PIN and startup setting:"
-            : "For the Family PIN and startup setting:";
-        EffectLabel.Text = ReplaceAll.IsChecked
-            ? $"{Count(added)} added, {matching} replaced, {removed} removed. The Family PIN and settings come from the backup. Saved games are not touched."
+        ConflictLabel.Text = matching switch
+        {
+            0 => AppResources.ConflictNone,
+            1 => AppResources.ConflictOne,
+            _ => Labels.Format(AppResources.ConflictMany, matching),
+        };
+        var changes = ReplaceAll.IsChecked
+            ? Labels.Format(AppResources.EffectReplace, Count(added), matching, removed)
             : UseBackup.IsChecked
-                ? $"{Count(added)} added, {matching} replaced. The Family PIN and settings come from the backup. Saved games are not touched."
-                : $"{Count(added)} added, {matching} left as they are. {(here.Count == 0 ? "This family is empty, so settings come from the backup." : "The Family PIN and settings here stay the same.")} Saved games are not touched.";
+                ? Labels.Format(AppResources.EffectUseBackup, Count(added), matching)
+                : Labels.Format(AppResources.EffectKeep, Count(added), matching);
+        var settings = ReplaceAll.IsChecked || UseBackup.IsChecked ? AppResources.EffectSettingsFromBackup
+            : here.Count == 0 ? AppResources.EffectSettingsEmpty
+            : AppResources.EffectSettingsStay;
+        EffectLabel.Text = string.Join(' ', changes, settings, AppResources.EffectSavedGames);
     }
 
-    private static string Count(int profiles) => profiles == 1 ? "1 profile" : $"{profiles} profiles";
+    private static string Count(int profiles) => profiles == 1 ? AppResources.OneProfile : Labels.Format(AppResources.Profiles, profiles);
 
     private async void OnRestore(object? sender, EventArgs e)
     {
         var replace = ReplaceAll.IsChecked;
         if (replace && !await DisplayAlertAsync(
-            "Replace this family?",
-            "Profiles that aren't in the backup are removed, and all PINs and limits change to the backup's. Saved games are not deleted.",
-            "Replace",
-            "Cancel"))
+            AppResources.ReplaceTitle,
+            AppResources.ReplaceText,
+            AppResources.Replace,
+            AppResources.Cancel))
         {
             return;
         }
@@ -133,7 +153,7 @@ public partial class BackupPage : ContentPage
                 replace ? RestoreMode.Replace : RestoreMode.Merge,
                 UseBackup.IsChecked ? RestoreConflict.UseBackup : RestoreConflict.KeepExisting);
             Close();
-            Report($"Restored. {result.Added} added, {result.Replaced} replaced, {result.Kept} kept, {result.Removed} removed.");
+            Report(Labels.Format(AppResources.Restored, result.Added, result.Replaced, result.Kept, result.Removed));
         });
     }
 

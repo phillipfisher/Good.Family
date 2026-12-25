@@ -9,18 +9,18 @@ public sealed class PinField : ContentView
         Keyboard = Keyboard.Numeric,
         MaxLength = Good.Family.Core.PinRules.MaxLength,
         // Also the accessible name. A semantic description would make Android read the PIN aloud.
-        Placeholder = "PIN (none)",
+        Placeholder = AppResources.PinPlaceholder,
         IsSpellCheckEnabled = false,
         IsTextPredictionEnabled = false,
     };
 
     public PinField()
     {
-        var reveal = new Button { Text = "Show", Style = (Style)Application.Current!.Resources["Link"], AutomationId = "reveal-pin" };
+        var reveal = new Button { Text = AppResources.Show, Style = (Style)Application.Current!.Resources["Link"], AutomationId = "reveal-pin" };
         reveal.Clicked += (_, _) =>
         {
             _entry.IsPassword = !_entry.IsPassword;
-            reveal.Text = _entry.IsPassword ? "Show" : "Hide";
+            reveal.Text = _entry.IsPassword ? AppResources.Show : AppResources.Hide;
         };
         _entry.AutomationId = "pin";
         _entry.TextChanged += (_, _) => Changed?.Invoke(this, EventArgs.Empty);

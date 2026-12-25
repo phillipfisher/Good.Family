@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#24694A</color>
-    <color name="colorPrimaryDark">#1B5239</color>
+    <!-- The status bar uses the page background, so its icons stay readable in both modes. -->
+    <color name="colorPrimary">#FAF7F0</color>
+    <color name="colorPrimaryDark">#FAF7F0</color>
     <color name="colorAccent">#24694A</color>
 </resources>

@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="A11yGameAllowed" xml:space="preserve">
+    <value>{0} allowed</value>
+  </data>
+  <data name="A11yLimit" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="A11yLimitMinutes" xml:space="preserve">
+    <value>{0}, minutes</value>
+  </data>
+  <data name="A11yPhotoPreview" xml:space="preserve">
+    <value>Photo preview. Drag to move, pinch or use the slider to zoom.</value>
+  </data>
+  <data name="A11ySelected" xml:space="preserve">
+    <value>{0}, selected</value>
+  </data>
+  <data name="A11yWhichLimit" xml:space="preserve">
+    <value>Which limit</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutLimits" xml:space="preserve">
+    <value>Good Family helps with household agreements. It is not a security product: anyone who can open this app can change these settings.</value>
+  </data>
+  <data name="AboutOffline" xml:space="preserve">
+    <value>Everything stays on this device. The only download is the public list of Good Games.</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Good Family {0} ({1})</value>
+  </data>
+  <data name="AddFamilyMember" xml:space="preserve">
+    <value>Add family member</value>
+  </data>
+  <data name="AddMinutes" xml:space="preserve">
+    <value>+{0} min</value>
+  </data>
+  <data name="AllGames" xml:space="preserve">
+    <value>All games</value>
+  </data>
+  <data name="AllGamesTogether" xml:space="preserve">
+    <value>All games together</value>
+  </data>
+  <data name="Allowed" xml:space="preserve">
+    <value>Allowed</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Good Family</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="ArchiveProfile" xml:space="preserve">
+    <value>Archive profile</value>
+  </data>
+  <data name="ArchiveText" xml:space="preserve">
+    <value>The profile disappears from games until you restore it. Its settings and all saved games are kept. Unsaved edits on this page are discarded.</value>
+  </data>
+  <data name="ArchiveTitle" xml:space="preserve">
+    <value>Archive {0}?</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="ArchivedEmpty" xml:space="preserve">
+    <value>Archived profiles appear here. Their settings and saved games are kept.</value>
+  </data>
+  <data name="AutoLock" xml:space="preserve">
+    <value>Automatically lock</value>
+  </data>
+  <data name="AutoLockHint" xml:space="preserve">
+    <value>How long a game can be in the background before it asks for the PIN again.</value>
+  </data>
+  <data name="BackupAndRestore" xml:space="preserve">
+    <value>Backup &amp; Restore</value>
+  </data>
+  <data name="BackupCheck" xml:space="preserve">
+    <value>Check that the backup is where you chose to save it.</value>
+  </data>
+  <data name="BackupContents" xml:space="preserve">
+    <value>The backup has {0}: {1}.</value>
+  </data>
+  <data name="BackupContentsArchived" xml:space="preserve">
+    <value>The backup has {0}, {1} archived: {2}.</value>
+  </data>
+  <data name="BackupFileType" xml:space="preserve">
+    <value>Good Family backup</value>
+  </data>
+  <data name="BackupIntro" xml:space="preserve">
+    <value>A backup holds every profile, avatar, PIN and limit, so you can move your family to another device or recover it.</value>
+  </data>
+  <data name="BackupNotSaved" xml:space="preserve">
+    <value>No backup was saved.</value>
+  </data>
+  <data name="BackupSaved" xml:space="preserve">
+    <value>Backup saved with {0}.</value>
+  </data>
+  <data name="BackupSavedGames" xml:space="preserve">
+    <value>Saved games are not included. They stay inside each game and reconnect when the same profiles are restored.</value>
+  </data>
+  <data name="BackupTooLarge" xml:space="preserve">
+    <value>This backup is too large.</value>
+  </data>
+  <data name="BackupWarning" xml:space="preserve">
+    <value>Anyone who opens the file can read the PINs and see the photos. It isn't encrypted, so choose where you keep it.</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CatalogIntro" xml:space="preserve">
+    <value>Every Good Games title, whether or not it is on this device. New games are allowed until you turn them off for a profile.</value>
+  </data>
+  <data name="CatalogStatus" xml:space="preserve">
+    <value>Last check: {0}
+Last update: {1}
+List version {2}</value>
+  </data>
+  <data name="CatalogTitle" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ChangeAvatar" xml:space="preserve">
+    <value>Change avatar</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="ChooseAvatar" xml:space="preserve">
+    <value>Choose an avatar</value>
+  </data>
+  <data name="ChooseBackup" xml:space="preserve">
+    <value>Choose a Good Family backup</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CombinedPlaytime" xml:space="preserve">
+    <value>Combined daily playtime</value>
+  </data>
+  <data name="CombinedPlaytimeHint" xml:space="preserve">
+    <value>All Good Games together on this device. A new day starts at 4 AM.</value>
+  </data>
+  <data name="ConflictKeep" xml:space="preserve">
+    <value>Keep what's on this device</value>
+  </data>
+  <data name="ConflictMany" xml:space="preserve">
+    <value>{0} profiles in the backup are already here. For matching profiles, the Family PIN and startup setting:</value>
+  </data>
+  <data name="ConflictNone" xml:space="preserve">
+    <value>For the Family PIN and startup setting:</value>
+  </data>
+  <data name="ConflictOne" xml:space="preserve">
+    <value>1 profile in the backup is already here. For matching profiles, the Family PIN and startup setting:</value>
+  </data>
+  <data name="ConflictUseBackup" xml:space="preserve">
+    <value>Use the backup</value>
+  </data>
+  <data name="CustomLimit" xml:space="preserve">
+    <value>Custom…</value>
+  </data>
+  <data name="CustomLimitRange" xml:space="preserve">
+    <value>A custom limit must be between 0 and 1440 minutes.</value>
+  </data>
+  <data name="DeletePermanently" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="DeleteProfile" xml:space="preserve">
+    <value>Permanently delete profile</value>
+  </data>
+  <data name="DeleteText" xml:space="preserve">
+    <value>The profile, PIN, photo and limits are removed and can't be recovered without a backup. Saved games stay on the device, but only a backup of this profile can reconnect them. Archiving is reversible.</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Permanently delete {0}?</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="DiscardText" xml:space="preserve">
+    <value>Your changes to this profile haven't been saved.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Discard changes?</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="EditProfile" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="EffectKeep" xml:space="preserve">
+    <value>{0} added, {1} left as they are.</value>
+  </data>
+  <data name="EffectReplace" xml:space="preserve">
+    <value>{0} added, {1} replaced, {2} removed.</value>
+  </data>
+  <data name="EffectSavedGames" xml:space="preserve">
+    <value>Saved games are not touched.</value>
+  </data>
+  <data name="EffectSettingsEmpty" xml:space="preserve">
+    <value>This family is empty, so settings come from the backup.</value>
+  </data>
+  <data name="EffectSettingsFromBackup" xml:space="preserve">
+    <value>The Family PIN and settings come from the backup.</value>
+  </data>
+  <data name="EffectSettingsStay" xml:space="preserve">
+    <value>The Family PIN and settings here stay the same.</value>
+  </data>
+  <data name="EffectUseBackup" xml:space="preserve">
+    <value>{0} added, {1} replaced.</value>
+  </data>
+  <data name="ErrorFile" xml:space="preserve">
+    <value>The file or storage could not be used. Nothing was changed.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>That didn't work</value>
+  </data>
+  <data name="ExtraTimeFor" xml:space="preserve">
+    <value>Extra time today for {0}</value>
+  </data>
+  <data name="ExtraTimeIntro" xml:space="preserve">
+    <value>Applies until 4 AM. Everyday limits don't change, and a blocked game stays blocked. Only the limit you choose here is raised; the other one still applies.</value>
+  </data>
+  <data name="ExtraTimeToday" xml:space="preserve">
+    <value>Extra time today</value>
+  </data>
+  <data name="FamilyPin" xml:space="preserve">
+    <value>Family PIN</value>
+  </data>
+  <data name="FamilyPinHint" xml:space="preserve">
+    <value>Digits only, any length. Leave blank to turn it off. It is stored as readable text and anyone who can open this app can see it.</value>
+  </data>
+  <data name="FamilyPinIntro" xml:space="preserve">
+    <value>With a Family PIN, a parent can add extra playtime for today from inside a game. It does nothing else: it doesn't unlock profiles, allow blocked games or change everyday limits.</value>
+  </data>
+  <data name="FamilyPinOff" xml:space="preserve">
+    <value>The Family PIN is off.</value>
+  </data>
+  <data name="GameAccess" xml:space="preserve">
+    <value>Game access and limits</value>
+  </data>
+  <data name="GameCatalog" xml:space="preserve">
+    <value>Game Catalog</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="HomeEmpty" xml:space="preserve">
+    <value>Nobody here yet. Add a family member, or just start a Good Games title and it will create a player for you.</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="HoursAndMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="KeepEditing" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="LeftToday" xml:space="preserve">
+    <value>{0} left today.</value>
+  </data>
+  <data name="LicenseText1" xml:space="preserve">
+    <value>Good Family is open source under the GNU Affero General Public License v3.0 (AGPL-3.0). Copyright © Phillip Fisher. The avatars and icon are original to this project.</value>
+  </data>
+  <data name="LicenseText2" xml:space="preserve">
+    <value>.NET, .NET MAUI, Windows App SDK, AndroidX and Microsoft.Data.Sqlite are used under their own open-source or Microsoft licenses.</value>
+  </data>
+  <data name="LicenseText3" xml:space="preserve">
+    <value>SkiaSharp: MIT License, © Microsoft Corporation and Xamarin Inc. Skia: BSD 3-Clause License, © Google LLC.</value>
+  </data>
+  <data name="LicenseText4" xml:space="preserve">
+    <value>SQLitePCLRaw: Apache License 2.0, © SourceGear. SQLite is in the public domain.</value>
+  </data>
+  <data name="Licenses" xml:space="preserve">
+    <value>Open-source licenses</value>
+  </data>
+  <data name="LockFifteenMinutes" xml:space="preserve">
+    <value>After 15 minutes</value>
+  </data>
+  <data name="LockFiveMinutes" xml:space="preserve">
+    <value>After 5 minutes</value>
+  </data>
+  <data name="LockImmediately" xml:space="preserve">
+    <value>Immediately</value>
+  </data>
+  <data name="LockNever" xml:space="preserve">
+    <value>Never while the game stays open</value>
+  </data>
+  <data name="LockOneMinute" xml:space="preserve">
+    <value>After 1 minute</value>
+  </data>
+  <data name="MakeBackup" xml:space="preserve">
+    <value>Make a backup</value>
+  </data>
+  <data name="Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="MinutesPlaceholder" xml:space="preserve">
+    <value>Minutes</value>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>never</value>
+  </data>
+  <data name="NoLimitToday" xml:space="preserve">
+    <value>No limit today, so extra time isn't needed.</value>
+  </data>
+  <data name="NoPin" xml:space="preserve">
+    <value>No PIN</value>
+  </data>
+  <data name="NoTime" xml:space="preserve">
+    <value>No time</value>
+  </data>
+  <data name="NotInCatalog" xml:space="preserve">
+    <value>Not in the current catalog</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OneProfile" xml:space="preserve">
+    <value>1 profile</value>
+  </data>
+  <data name="PermanentlyDelete" xml:space="preserve">
+    <value>Permanently delete</value>
+  </data>
+  <data name="PhotosStayHere" xml:space="preserve">
+    <value>Photos stay on this device and in backups you make yourself.</value>
+  </data>
+  <data name="PictureUnusable" xml:space="preserve">
+    <value>That picture can't be used</value>
+  </data>
+  <data name="PictureUnusableHint" xml:space="preserve">
+    <value>Choose a JPEG, PNG, HEIC or WebP photo.</value>
+  </data>
+  <data name="Pin" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="PinPlaceholder" xml:space="preserve">
+    <value>PIN (none)</value>
+  </data>
+  <data name="Planned" xml:space="preserve">
+    <value>Planned</value>
+  </data>
+  <data name="PositionPhoto" xml:space="preserve">
+    <value>Position the photo</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyText1" xml:space="preserve">
+    <value>Names, avatars, photos, PINs, limits and today's playtime are stored on this device, where your Good Games titles can read what they need. There is no account, no tracking and no server that receives them.</value>
+  </data>
+  <data name="PrivacyText2" xml:space="preserve">
+    <value>PINs are stored as readable text and anyone who can open Good Family can see them. They are household reminders, not security. Don't reuse an important PIN.</value>
+  </data>
+  <data name="PrivacyText3" xml:space="preserve">
+    <value>You pick one photo at a time. Good Family keeps only the small square you choose, without the location and other details stored in the original.</value>
+  </data>
+  <data name="PrivacyText4" xml:space="preserve">
+    <value>Good Family works offline. About once a day while it is open, it downloads the public list of Good Games from GitHub (raw.githubusercontent.com). Nothing about your family is sent. Like any website, GitHub can see your IP address.</value>
+  </data>
+  <data name="PrivacyText5" xml:space="preserve">
+    <value>A backup is created only when you ask for one. The file is not encrypted and contains names, PINs and photos, so keep it somewhere safe.</value>
+  </data>
+  <data name="PrivacyTitle1" xml:space="preserve">
+    <value>What stays on this device</value>
+  </data>
+  <data name="PrivacyTitle2" xml:space="preserve">
+    <value>PINs</value>
+  </data>
+  <data name="PrivacyTitle3" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="PrivacyTitle4" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="PrivacyTitle5" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="ProfilePin" xml:space="preserve">
+    <value>Profile PIN</value>
+  </data>
+  <data name="ProfilePinHint" xml:space="preserve">
+    <value>Digits only, any length. Leave blank for none. PINs are stored as readable text, so don't reuse one that protects something important.</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>{0} profiles</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>Released</value>
+  </data>
+  <data name="RemoveExtraTime" xml:space="preserve">
+    <value>Remove today's extra time</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ReplaceText" xml:space="preserve">
+    <value>Profiles that aren't in the backup are removed, and all PINs and limits change to the backup's. Saved games are not deleted.</value>
+  </data>
+  <data name="ReplaceTitle" xml:space="preserve">
+    <value>Replace this family?</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="RestoreFromBackup" xml:space="preserve">
+    <value>Restore from a backup</value>
+  </data>
+  <data name="RestoreMerge" xml:space="preserve">
+    <value>Add to this family</value>
+  </data>
+  <data name="RestoreOrDelete" xml:space="preserve">
+    <value>Restore or delete</value>
+  </data>
+  <data name="RestoreReplace" xml:space="preserve">
+    <value>Replace this family</value>
+  </data>
+  <data name="Restored" xml:space="preserve">
+    <value>Restored. {0} added, {1} replaced, {2} kept, {3} removed.</value>
+  </data>
+  <data name="Retired" xml:space="preserve">
+    <value>Retired</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Slogan" xml:space="preserve">
+    <value>Good games. No ads. No strings attached.</value>
+  </data>
+  <data name="StartupAsk" xml:space="preserve">
+    <value>Always ask who's playing</value>
+  </data>
+  <data name="StartupRemember" xml:space="preserve">
+    <value>Continue with that game's last player</value>
+  </data>
+  <data name="SummaryGamesOff" xml:space="preserve">
+    <value>{0} games off</value>
+  </data>
+  <data name="SummaryLimits" xml:space="preserve">
+    <value>{0} weekdays, {1} weekends</value>
+  </data>
+  <data name="SummaryOneGameOff" xml:space="preserve">
+    <value>1 game off</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>Unlimited</value>
+  </data>
+  <data name="UnlimitedRestOfToday" xml:space="preserve">
+    <value>Unlimited for the rest of today.</value>
+  </data>
+  <data name="UnlimitedToday" xml:space="preserve">
+    <value>Unlimited today</value>
+  </data>
+  <data name="UseAPhoto" xml:space="preserve">
+    <value>Use a photo</value>
+  </data>
+  <data name="UseThisPhoto" xml:space="preserve">
+    <value>Use this photo</value>
+  </data>
+  <data name="Weekdays" xml:space="preserve">
+    <value>Weekdays</value>
+  </data>
+  <data name="Weekends" xml:space="preserve">
+    <value>Weekends</value>
+  </data>
+  <data name="WhenGameStarts" xml:space="preserve">
+    <value>When a game starts</value>
+  </data>
+  <data name="WhichLimit" xml:space="preserve">
+    <value>Which limit?</value>
+  </data>
+  <data name="YourFamily" xml:space="preserve">
+    <value>Your family</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+</root>

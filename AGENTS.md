@@ -1,13 +1,28 @@
-# Agent instructions — Good.Family
+# Agent instructions: Good.Family
 
-Read CLAUDE.md and all linked docs before changing code. The newer Good Family requirements supersede the earlier Good.Profiles design (name, ownership, PIN storage, avatar unlocks, backup boundaries, and Android architecture in particular).
+Also read [CLAUDE.md](CLAUDE.md). The owner's current instructions come first, then this table for who decides what.
 
-- Build C#/.NET MAUI/XAML for iOS, iPadOS, Android and Windows, in coordinated phases with Good.Frame. Inspect GoodPixel's actual SDK/package settings before selecting versions.
-- Good.Family.Client is a reusable NuGet package and must not reference Good.Frame. Good.Frame consumes it as standard functionality.
-- Keep identity/parental data separate from game saves. Never read, delete or modify game progress from Good Family.
-- Preserve all confirmed product decisions; do not add cloud accounts, encrypted PINs/backups, unlockable shared avatars, reporting, play-hour schedules, monetization, installed-app inventory, anti-clock-tamper mechanisms or an administrator password.
-- Maintain migrations and mixed-version compatibility; never silently reset a damaged or newer database. Use atomic transactions, cancellation, and explicit error handling. Document limitations honestly.
-- Do not commit real family profiles/photos/PINs, developer credentials, signing keys, exported backups or device data. Keep test fixtures synthetic.
-- Test before claiming a phase complete. Mark device tests not run if runners/devices are unavailable. Never conflate a mock with successful end-to-end validation.
-- Use existing repository license and GitHub workflow conventions; do not rewrite history, change unrelated games, activate store submissions, or publish packages without owner approval.
-- Prefer straightforward implementation. Clarify only decisions that materially alter requirements; document reasonable technical choices.
+| Subject | Decided in |
+|---|---|
+| Portfolio rules, brand, UI, accessibility, privacy and release standards | [Good.Games](https://github.com/phillipfisher/Good.Games) (reference only, never fetched by the app) |
+| Profiles, PINs, limits, access, shared storage, `Good.Family.*` packages | This repository: [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md), [client contract](docs/CLIENT-CONTRACT.md) |
+| Game shell, frames, official game IDs and catalog | [Good.Frame](https://github.com/phillipfisher/Good.Frame) |
+| Saves, progress, gameplay, themes | Each game |
+
+If two of these disagree, name both documents and your proposed resolution in the report. Do not settle a product or brand question alone.
+
+## Rules that must hold
+
+- **Direction:** Good.Family.Core ← Storage ← Client ← Good.Frame ← games. Nothing here references Good.Frame, not even the app. The catalog is copied as data.
+- **Permanent identifiers:** profile GUIDs, game IDs, app ID, App Group, Android authority and permission, URL scheme. Never change or reuse them.
+- **Existing data:** never reset a damaged or newer database. Migrations are append-only, transactional and tested against the frozen files in `tests/Fixtures`. Do not regenerate those files.
+- **Game saves:** never read, change or delete them.
+- **Packages:** any change to Core, Storage or Client needs a new version in `Directory.Build.props`, coordinated with Good.Frame, which pins an exact version. A version that a game already ships must not change its compiled code.
+- **Catalog:** never edit `catalog/bundled-games.json` by hand. Set the commit in `catalog/good-frame.ref` and run `eng/sync-catalog.sh`. Good Family itself is not a game and is never listed.
+- **Text:** the app's text belongs in `Resources/Strings/AppResources.resx`; the screens shown in games use `FamilyStrings`.
+- **Icons and brand:** only artwork the owner approved. The Good.Games candidates are not approved yet.
+- **Product:** free, no ads, accounts, purchases, telemetry or cloud sync. PINs and backups are readable by design; do not add encryption, an admin password, usage reports, play schedules, installed-app checks or clock-tamper protection.
+- **Privacy:** keep [PRIVACY.md](PRIVACY.md) and the app's Privacy page true. Never log PINs, names or photos. Remove temporary copies that contain them.
+- **Repository:** public. No real family data, photos, PINs, backups, keys or credentials. Fixtures are synthetic.
+
+Keep the SDK, MAUI, SkiaSharp and xUnit versions equal to Good.Frame and GoodPixel. Prefer simple code; add an abstraction only when something needs it.

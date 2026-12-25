@@ -2,6 +2,8 @@
 
 ## Product and boundaries
 
+Portfolio-wide rules are in the [Good.Games charter](https://github.com/phillipfisher/Good.Games/blob/main/docs/PRODUCT-CHARTER.md). This document decides how profiles, access and time limits work.
+
 Good Family replaces the original Good.Profiles concept with a separate optional administration app. Same-device sharing only, across participating Good Games titles. No account, email, network service, subscriptions, ads, purchases, telemetry, cloud/P2P/LAN sync, or cross-device playtime enforcement. Manual backup/restore moves family data between devices. The only automatic Internet request in this app is refresh of the public game catalog. All normal administration and play work offline.
 
 Good Family owns shared profile identities, preferences and family restrictions. A game's own progress, downloaded content, save files, achievements, audio/haptics, gameplay preferences, themes, selected and earned game-specific avatar frames, last active profile and authentication session belong to that game. Downloaded content can be reused among local players within a game. Good Family never enumerates, reads, edits or deletes game saves, nor tries to back up all games universally. Games may offer independent backups.

@@ -9,5 +9,6 @@
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\Good.Family.Storage\Good.Family.Storage.csproj" />
+    <None Include="..\Fixtures\*" LinkBase="Fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

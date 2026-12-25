@@ -10,7 +10,7 @@
     <Authors>Phillip Fisher</Authors>
     <Product>Good Family</Product>
     <Copyright>Copyright © 2026 Phillip Fisher</Copyright>
-    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/phillipfisher/Good.Family</PackageProjectUrl>
     <RepositoryUrl>https://github.com/phillipfisher/Good.Family</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

@@ -8,3 +8,5 @@
 *.sh text eol=lf
 *.png binary
 *.jpg binary
+*.db binary
+*.goodfamilybackup binary

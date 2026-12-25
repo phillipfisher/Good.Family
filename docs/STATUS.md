@@ -11,7 +11,9 @@ Version 0.1.0-preview.1, 24 December 2026. No public release or published packag
 | 5 Time limits and extensions | Done |
 | 6 Backups | Done |
 | 7 Reusable UI and packages | Done |
-| 8 Production validation | Open: signed devices, store signing, accessibility review |
+| 8 Production validation | Open: Android devices and signing, iPad, screen readers |
+
+Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0 at `34ac672` and Good.Frame at `2f61f63`; see [ECOSYSTEM.md](ECOSYSTEM.md).
 
 ## Evidence
 
@@ -42,12 +44,28 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 **TestFlight, 24 Dec 2026:** the action built and signed 0.1.0 (1.2) with the App Group, and App Store Connect accepted the upload. The owner then tried it on a real iPhone and reported that it seems to work; the exact steps, device and iOS version were not recorded.
 
+**Real iPhone, 24 Dec 2026:** the owner installed Good Family 0.1.0 (1.2) and Good Pixel 1.0.2 (10.2) from TestFlight and reported that everything worked. They had been asked to check kept progress, the same players in both apps, switching players, a short time limit and a PIN. The device model and iOS version were not recorded.
+
+**Good.Games alignment, 24 Dec 2026** (after TestFlight build 1.2, not uploaded yet)
+
+| Check | Result |
+|---|---|
+| 143 automated tests, including a database and a backup written by the shipped 0.1.0-preview.1 packages | Pass |
+| Good.Frame's 19 tests against the packages built from this change | Pass |
+| Android emulator (Pixel Fold, API 35), Release build installed over the previous one: profiles, PIN, limits and blocked games kept | Pass |
+| Shipped Good Pixel build with it, in airplane mode: shared player, wrong and right PIN, game blocked during a session and saved first | Pass |
+| Avatar and photo double tap keeps the editor open; no backup or photo copy stays in the cache, including copies left by the previous version | Pass |
+| Unfolded and phone-sized screens, 130% text on the home and settings pages, light and dark, also switched live | Pass |
+| Windows 11, unpackaged, development store: existing database opens, home and settings show | Pass |
+| iOS | Compiles for the simulator. This change has not run on iOS yet |
+
 ## Not verified
 
-- Android phones and tablets, iPad layouts, and sharing players between two signed apps on a real iPhone.
+- Real Android devices and iPad.
 - By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.
-- Screen readers, large text and landscape. Labels exist, but nobody has listened to them yet.
+- Screen readers, landscape phones, and large text on all pages. Labels exist, but nobody has listened to them yet.
+- Positioning a photo needs dragging; there is no keyboard alternative.
 
 ## Known limits
 
@@ -55,5 +73,5 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 - **Windows packaging.** Apps must be unpackaged. An MSIX package has a private LocalAppData, so the client refuses it with an explanation instead of showing an empty family.
 - **Moving to a new iPhone.** The family store is not in iCloud backups. A game's saves are, keyed by profile ID. Restore a Good Family backup on the new phone before playing, or a new Player will not match the old saves.
 - After a crash up to two seconds of play may not be counted.
-- Good Family's own screens are English only. The screens shown inside games take localized text through `FamilyStrings`.
-- On Android the status bar icons can be too light on full-screen dialogs in light mode.
+- English only so far. Good Family's text is in `AppResources.resx`, ready for translation; screens inside games use `FamilyStrings`. Store and file error messages still come from the libraries in English.
+- On Android the status bar icons can be too light on full-screen dialogs in light mode. After switching between light and dark while Settings is open, an unselected option circle can stay in the old color until the page is reopened.

@@ -3,16 +3,20 @@
     x:Class="Good.Family.App.Pages.SettingsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Settings">
+    xmlns:s="clr-namespace:Good.Family.App.Resources.Strings"
+    Title="{x:Static s:AppResources.Settings}">
     <ScrollView>
         <VerticalStackLayout Padding="20" MaximumWidthRequest="560" Spacing="14">
-            <Label Style="{StaticResource Heading}" Text="When a game starts" />
-            <RadioButton x:Name="Remember" CheckedChanged="OnChanged" Content="Continue with that game's last player" GroupName="startup" />
-            <RadioButton x:Name="AlwaysAsk" AutomationId="always-ask" Content="Always ask who's playing" GroupName="startup" />
-            <Label Margin="0,16,0,0" Style="{StaticResource Heading}" Text="About" />
+            <Label Style="{StaticResource Heading}" Text="{x:Static s:AppResources.WhenGameStarts}" />
+            <RadioButton x:Name="Remember" CheckedChanged="OnChanged" Content="{x:Static s:AppResources.StartupRemember}" GroupName="startup" />
+            <RadioButton x:Name="AlwaysAsk" AutomationId="always-ask" Content="{x:Static s:AppResources.StartupAsk}" GroupName="startup" />
+            <Label Margin="0,16,0,0" Style="{StaticResource Heading}" Text="{x:Static s:AppResources.About}" />
             <Label x:Name="VersionLabel" />
-            <Label Style="{StaticResource Hint}" Text="Good games. No ads. No strings attached. Everything stays on this device. The only download is the public list of Good Games." />
-            <Label Style="{StaticResource Hint}" Text="Good Family helps with household agreements. It is not a security product: anyone who can open this app can change these settings." />
+            <Label Text="{x:Static s:AppResources.Slogan}" />
+            <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.AboutOffline}" />
+            <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.AboutLimits}" />
+            <Button AutomationId="privacy" Clicked="OnPrivacy" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.Privacy}" />
+            <Button AutomationId="licenses" Clicked="OnLicenses" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.Licenses}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

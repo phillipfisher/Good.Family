@@ -22,19 +22,46 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
         with:
           workloads: maui-android
+      - name: Bundled catalog matches Good.Frame
+        run: bash eng/sync-catalog.sh --check
       - run: dotnet test --project tests/Good.Family.Core.Tests
       - run: dotnet test --project tests/Good.Family.Storage.Tests
       - run: dotnet test --project tests/Good.Family.Client.Tests
+
+  good-frame:
+    name: Good.Frame with these packages
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: Good.Family
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: phillipfisher/Good.Frame
+          path: Good.Frame
+      - uses: ./Good.Family/.github/actions/setup
+        with:
+          workloads: maui-android
+          global-json: Good.Family/global.json
+      - run: bash Good.Family/eng/pack.sh
+      # Good.Frame pins an exact version. A planned version change fails here until Good.Frame follows.
+      - run: dotnet test --project tests/Good.Frame.Tests
+        working-directory: Good.Frame
+      - run: dotnet build samples/Good.Frame.SampleA -f net11.0-android
+        working-directory: Good.Frame
 
   windows:
     name: Packages, Windows and Android
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
         with:
           workloads: maui
@@ -43,7 +70,7 @@ jobs:
         run: bash eng/pack.sh
       - run: dotnet build src/Good.Family.App -c Release
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: good-family-packages
           path: artifacts/packages/*.nupkg
@@ -54,14 +81,14 @@ jobs:
     # Xcode 27 is a separate hosted image, as in GoodPixel.
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
         with:
           workloads: maui-ios maui-android
       - run: dotnet build src/Good.Family.App -f net11.0-ios -c Debug -p:RuntimeIdentifier=iossimulator-arm64
       - name: Keep the app even if the simulator misbehaves
         run: mkdir -p artifacts/app && ditto -c -k --keepParent "$(find src/Good.Family.App/bin/Debug -name '*.app' -path '*iossimulator*' | head -1)" artifacts/app/GoodFamily-simulator.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: good-family-ios-simulator
           path: artifacts/app/*.zip
@@ -69,7 +96,7 @@ jobs:
       - name: Install, launch and photograph
         timeout-minutes: 25
         run: bash eng/ios-smoke.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: ios-screenshots

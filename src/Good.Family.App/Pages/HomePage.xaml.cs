@@ -6,6 +6,7 @@ namespace Good.Family.App.Pages;
 public partial class HomePage : ContentPage
 {
     private readonly AppServices _services;
+    private bool _opening;
 
     public HomePage(AppServices services)
     {
@@ -45,22 +46,34 @@ public partial class HomePage : ContentPage
 
     private static string Summary(ProfileDetails p)
     {
-        var parts = new List<string> { p.Pin is null ? "No PIN" : "PIN" };
+        var parts = new List<string> { p.Pin is null ? AppResources.NoPin : AppResources.Pin };
         if (p.Combined != WeeklyAllowance.Unlimited)
         {
-            parts.Add($"{PageActions.Describe(p.Combined.Weekday)} weekdays, {PageActions.Describe(p.Combined.Weekend)} weekends");
+            parts.Add(Labels.Format(AppResources.SummaryLimits, PageActions.Describe(p.Combined.Weekday), PageActions.Describe(p.Combined.Weekend)));
         }
 
         var blocked = p.Games.Values.Count(g => g.Blocked);
         if (blocked > 0)
         {
-            parts.Add(blocked == 1 ? "1 game off" : $"{blocked} games off");
+            parts.Add(blocked == 1 ? AppResources.SummaryOneGameOff : Labels.Format(AppResources.SummaryGamesOff, blocked));
         }
 
         return string.Join(" · ", parts);
     }
 
-    private async Task EditAsync(Guid? id) => await this.TryAsync(async () =>
+    private async Task EditAsync(Guid? id)
+    {
+        if (_opening)
+        {
+            return; // One editor per tap, so a double tap cannot edit the same profile twice.
+        }
+
+        _opening = true;
+        await OpenEditorAsync(id);
+        _opening = false;
+    }
+
+    private async Task OpenEditorAsync(Guid? id) => await this.TryAsync(async () =>
     {
         var profile = id is null ? null : (await _services.Store.GetOverviewAsync()).Profiles.FirstOrDefault(p => p.Id == id);
         var catalog = await _services.GetGamesAsync();
