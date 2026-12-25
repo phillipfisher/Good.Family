@@ -20,7 +20,7 @@ If two of these disagree, name both documents and your proposed resolution in th
 - **Packages:** any change to Core, Storage or Client needs a new version in `Directory.Build.props`, coordinated with Good.Frame, which pins an exact version. A version that a game already ships must not change its compiled code.
 - **Catalog:** never edit `catalog/bundled-games.json` by hand. Set the commit in `catalog/good-frame.ref` and run `eng/sync-catalog.sh`. Good Family itself is not a game and is never listed.
 - **Text:** the app's text belongs in `Resources/Strings/AppResources.resx`; the screens shown in games use `FamilyStrings`.
-- **Icons and brand:** only artwork the owner approved. The Good.Games candidates are not approved yet.
+- **Icons and brand:** only artwork the owner approved. All nine Good.Games app icons are owner-approved, including the legacy `candidates` directory. The portfolio identity, screenshot template and shared UI standards are also approved as documented in Good.Games; no repeat design approval is required for their specified use.
 - **Product:** free, no ads, accounts, purchases, telemetry or cloud sync. PINs and backups are readable by design; do not add encryption, an admin password, usage reports, play schedules, installed-app checks or clock-tamper protection.
 - **Privacy:** keep [PRIVACY.md](PRIVACY.md) and the app's Privacy page true. Never log PINs, names or photos. Remove temporary copies that contain them.
 - **Repository:** public. No real family data, photos, PINs, backups, keys or credentials. Fixtures are synthetic.

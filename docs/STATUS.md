@@ -1,6 +1,6 @@
 # Implementation status
 
-Version 0.1.0-preview.1, 24 December 2026. No public release or published package; one build was uploaded to TestFlight.
+Source version 0.1.0-preview.2, 24 December 2026. No public release or published package; existing TestFlight build evidence below predates this catalog-only change.
 
 | Phase | State |
 |---|---|
@@ -16,6 +16,8 @@ Version 0.1.0-preview.1, 24 December 2026. No public release or published packag
 Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0 at `34ac672` and Good.Frame at `2f61f63`; see [ECOSYSTEM.md](ECOSYSTEM.md).
 
 ## Evidence
+
+**Offline catalog revision 2, 24 Dec 2026:** Owner approved refreshing the bundled snapshot. `eng/sync-catalog.sh` and `eng/sync-catalog.sh --check` passed against Good.Frame commit `1a6a0873def78717cfc76f21e3212a231c54664e`; JSON Schema and unique-ID/status checks passed, eight games including planned `good-draw`, companion excluded. Because the resource is embedded in Good.Family.Core, the source package version advances to 0.1.0-preview.2; Good.Frame's dependency and source pin must track it. No .NET SDK was available for this change, so the added regression assertions, package build and device refresh remain unverified. No TestFlight upload or package publication was initiated.
 
 Automated: rules, storage (concurrent first launch, damaged/newer/foreign databases, atomic restore), Android protocol, and the client session engine with simulated time. CI runs them on every push to main.
 

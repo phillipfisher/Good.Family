@@ -17,6 +17,9 @@ public class CatalogTests
     {
         var catalog = CatalogParser.Bundled();
         Assert.Contains(catalog.Games, g => g is { Id: "good-pixel", Status: GameStatus.Released });
+        Assert.Contains(catalog.Games, g => g is { Id: "good-draw", Status: GameStatus.Planned });
+        Assert.DoesNotContain(catalog.Games, g => g.Id == "good-family");
+        Assert.True(catalog.Revision >= 2);
         Assert.All(catalog.Games.Where(g => g.Id != "good-pixel"), g => Assert.Equal(GameStatus.Planned, g.Status));
     }
 

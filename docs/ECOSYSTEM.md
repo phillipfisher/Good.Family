@@ -17,16 +17,16 @@ Reviewed 24 December 2026 against Good.Games 1.0.0 (`34ac672`), Good.Frame (`2f6
 | Conflict | Resolution |
 |---|---|
 | Good Family had its own green icon, while Good.Games wants the dark blue and purple look (`docs/BRAND.md`) | The owner chose the Good.Games Good Family icon on 24 December 2026; its two layers are copied unchanged |
-| Good.Games lists Good Draw as a product; Good.Frame's catalog does not have it (`docs/CATALOG.md`) | Not added here. Good.Frame decides, and Good Family then shows it after its next refresh |
+| Good.Games lists Good Draw as a product; Good.Frame's catalog does not have it (`docs/CATALOG.md`) | Resolved: owner approved Good Draw in Good.Frame catalog revision 2; the bundled copy now includes planned `good-draw` and online refresh uses the same source. |
 | `CLAUDE.md` still described the first build phases | Rewritten for a released test app |
 | `LICENSE` is AGPL-3.0, but the package metadata said GPL-3.0 | Metadata corrected to AGPL-3.0-only |
-| UI colors: Good.Games has approved icon colors only | Good Family keeps its own palette |
+| UI colors: Good.Games previously had approved icon colors only | Resolved by owner-approved shared UI palette, native typography and component style in Good.Games; adopting them in existing screens is a separate app implementation task. |
 
 ## Changes other repositories need
 
 Nothing here was changed from this repository.
 
-- **Good.Frame:** correct the same license metadata in `Directory.Build.props`; decide on `good-draw`; update `CLAUDE.md`, which still starts at phase 1; record the real iPhone test in `docs/STATUS.md`.
-- **Good.Games:** mark the Good Family icon as approved in `docs/BRAND.md` and the candidates README; update the Good Family and Good Pixel rows in `docs/ROADMAP.md` with the iPhone test.
+- **Good.Frame:** correct the same license metadata in `Directory.Build.props`; update `CLAUDE.md`, which still starts at phase 1; record the real iPhone test in `docs/STATUS.md`.
+- **Good.Games:** update the Good Family and Good Pixel rows in `docs/ROADMAP.md` with the iPhone test.
 - **GoodPixel:** mention shared players, PINs and play time in `PRIVACY.md`; check whether picked photos and backups also stay in the Android cache, as they did here.
 - **Every Android app:** choose one signing key before the first Google Play upload.
