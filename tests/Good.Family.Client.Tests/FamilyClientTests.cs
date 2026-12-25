@@ -442,6 +442,21 @@ public sealed class FamilyClientTests : IAsyncDisposable
         Assert.Equal(23, _a.Score);
     }
 
+    /// <summary>A new iPhone restores the game's own files, but never the shared family.</summary>
+    [Fact]
+    public async Task New_phone_without_the_family_store_keeps_a_solo_players_save()
+    {
+        var old = await _device.LaunchAsync(_a);
+        var before = old.CurrentProfile!.Id;
+        _a.Score = 42;
+        await old.SwitchPlayerAsync(Ct);
+        _device.ReinstallFamilyWithoutBackup();
+        var a = await _device.LaunchAsync(_a);
+        Assert.Equal(FamilyClientState.Playing, a.State);
+        Assert.NotEqual(before, a.CurrentProfile!.Id);
+        Assert.Equal(42, _a.Score);
+    }
+
     [Fact]
     public async Task Game_first_played_with_family_keeps_its_save_after_uninstall()
     {

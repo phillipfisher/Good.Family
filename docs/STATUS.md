@@ -50,7 +50,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 | Check | Result |
 |---|---|
-| 143 automated tests, including a database and a backup written by the shipped 0.1.0-preview.1 packages | Pass |
+| 144 automated tests, including a database and a backup written by the shipped 0.1.0-preview.1 packages | Pass |
 | Good.Frame's 19 tests against the packages built from this change | Pass |
 | Android emulator (Pixel Fold, API 35), Release build installed over the previous one: profiles, PIN, limits and blocked games kept | Pass |
 | Shipped Good Pixel build with it, in airplane mode: shared player, wrong and right PIN, game blocked during a session and saved first | Pass |
@@ -72,7 +72,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 - **Android signing.** Good Family and every game must be signed with the same key. With Play App Signing each app gets its own key unless the same one is chosen at enrolment, so decide this before the first Play upload.
 - **Windows packaging.** Apps must be unpackaged. An MSIX package has a private LocalAppData, so the client refuses it with an explanation instead of showing an empty family.
-- **Moving to a new iPhone.** The family store is not in iCloud backups. A game's saves are, keyed by profile ID. Restore a Good Family backup on the new phone before playing, or a new Player will not match the old saves.
+- **Moving to a new iPhone.** The family store is not in iCloud backups. A game's saves are, keyed by profile ID. With one player the game reconnects its save by itself (automated test, not tried with a real iCloud restore). With several players, restore a Good Family backup on the new phone before playing: only one player's save is reconnected otherwise, and the others stay hidden until their profiles are restored.
 - After a crash up to two seconds of play may not be counted.
 - English only so far. Good Family's text is in `AppResources.resx`, ready for translation; screens inside games use `FamilyStrings`. Store and file error messages still come from the libraries in English.
 - On Android the status bar icons can be too light on full-screen dialogs in light mode. After switching between light and dark while Settings is open, an unselected option circle can stay in the old color until the page is reopened.
