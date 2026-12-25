@@ -17,6 +17,8 @@ Reviewed against [Good.Games](https://github.com/phillipfisher/Good.Games) 1.0.0
 
 ## Evidence
 
+**Screenshot Maker, 24 Dec 2026:** adopted from Good.Games 1.8.0 (`c2b3e1b`). [Run 2](https://github.com/phillipfisher/Good.Family/actions/runs/51716476820) at `72cf3ff` built the Release app (0.1.0), and drove it on iPhone 18 Pro Max and iPad Pro 13-inch (M5) simulators, iOS 27.2: eight screens each, 1320×2868 and 2064×2752, all looked at. This is also the first iPad run: home, editor, avatars, limits, extra time, Family PIN and backup open and lay out correctly in portrait. No pictures are chosen for the store yet and nothing was uploaded to Apple.
+
 **Offline catalog revision 2, 24 Dec 2026:** Owner approved refreshing the bundled snapshot. `eng/sync-catalog.sh` and `eng/sync-catalog.sh --check` passed against Good.Frame commit `1a6a0873def78717cfc76f21e3212a231c54664e`; JSON Schema and unique-ID/status checks passed, eight games including planned `good-draw`, companion excluded. Because the resource is embedded in Good.Family.Core, the source package version advances to 0.1.0-preview.2; Good.Frame's dependency and source pin must track it. No .NET SDK was available for this change, so the added regression assertions, package build and device refresh remain unverified. No TestFlight upload or package publication was initiated.
 
 Automated: rules, storage (concurrent first launch, damaged/newer/foreign databases, atomic restore), Android protocol, and the client session engine with simulated time. CI runs them on every push to main.
@@ -64,7 +66,7 @@ Automated: rules, storage (concurrent first launch, damaged/newer/foreign databa
 
 ## Not verified
 
-- Real Android devices and iPad.
+- Real Android devices. A real iPad, and iPad in landscape or a resized window.
 - By hand on a device: auto-lock delays, permanent deletion, and "replace" restore. Their rules have automated tests.
 - Windows default folder with several real users, Windows on Arm.
 - Screen readers, landscape phones, and large text on all pages. Labels exist, but nobody has listened to them yet.
