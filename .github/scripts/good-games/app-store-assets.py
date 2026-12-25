@@ -39,6 +39,34 @@ def load_assets():
     return assets
 
 
+def load_creative_assets():
+    """Only use the explicitly reviewed pair; keep screenshot manifest checks separate."""
+    manifest = ROOT / "creative-selection.json"
+    if not manifest.exists():
+        return []
+    selected = json.loads(manifest.read_text(encoding="utf-8"))
+    config = json.loads((ROOT / "listing.json").read_text(encoding="utf-8"))
+    if selected["version"] != config["version"] or selected["locale"] != config["locale"]:
+        raise ValueError("Creative selection does not match the listing version/locale")
+    expected = {"promo": (5244, 2950), "search": (1920, 1280)}
+    result = []
+    for row in selected["assets"]:
+        device = row["device"]
+        path = ROOT / row["path"]
+        if device not in expected or path.parent != ROOT / "assets" / device or path.suffix != ".png":
+            raise ValueError("Unexpected creative asset path")
+        content = path.read_bytes()
+        dims = struct.unpack(">II", content[16:24])
+        if (content[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" or content[24:26] != b"\x08\x02"
+            or dims != expected[device] or list(dims) != row["dimensions"] or hashlib.sha256(content).hexdigest() != row["sha256"]):
+            raise ValueError(f"Creative asset integrity or dimensions failed: {path.name}")
+        name = "GoodFamily-" + hashlib.sha256(content).hexdigest()[:24] + "-" + path.stem[:42]
+        result.append({"path":path,"content":content,"dims":dims,"category":CREATIVE_CAT,"device":device,"name":name})
+    if sorted(a["device"] for a in result) != sorted(expected):
+        raise ValueError("Expected exactly one reviewed header and one reviewed search asset")
+    return result
+
+
 def relationship(kind, identifier):
     return {"data": {"type": kind, "id": identifier}}
 
@@ -172,7 +200,33 @@ def create_placement(api, loc, typ, group, identifier):
         {"placementType":typ,"placementGroup":group},{"image":relationship("appAssetLibraryImages",identifier),"appStoreVersionLocalization":relationship("appStoreVersionLocalizations",loc["id"])}))["data"]
 
 
-def sync(api, config, assets, apply):
+def replace_creative_placement(api, loc, typ, group, previous, new_image):
+    """Replace only the explicitly authorized single-slot placement, retaining the old library asset."""
+    old_image = image_id(previous)
+    current = placements(api, loc, typ, group)
+    if len(current) != 1 or current[0]["id"] != previous["id"] or image_id(current[0]) != old_image:
+        raise ValueError("Creative placement changed unexpectedly")
+    try:
+        api.request("DELETE", "/v1/appAssetLibraryPlacements/" + listing.quote(previous["id"], safe=""))
+        create_placement(api, loc, typ, group, new_image)
+    except (ValueError, RuntimeError, OSError, KeyError):
+        actual = placements(api, loc, typ, group)
+        if len(actual) == 1 and image_id(actual[0]) == new_image:
+            return actual
+        if not actual:
+            create_placement(api, loc, typ, group, old_image)
+            restored = placements(api, loc, typ, group)
+            if len(restored) != 1 or image_id(restored[0]) != old_image:
+                raise RuntimeError("Creative replacement failed; restoration could not be verified") from None
+            raise RuntimeError("Creative replacement failed; previous placement restored") from None
+        raise
+    actual = placements(api, loc, typ, group)
+    if len(actual) != 1 or image_id(actual[0]) != new_image:
+        raise RuntimeError("Creative replacement verification failed")
+    return actual
+
+
+def sync(api, config, assets, apply, replace_creatives=False):
     loc, library, ref = preflight(api,config)
     groups = {}
     by_asset = {}
@@ -185,15 +239,22 @@ def sync(api, config, assets, apply):
             if len(g["assets"]) > limit: raise ValueError("Apple placement limit exceeded")
     existing = api.list(listing.resource_path(library)+"/images")
     by_id = {x["id"]:x["attributes"].get("referenceName") for x in existing}
-    # All target slots checked before mutation. Only a recognized header reused
-    # as the search result may be replaced; all unrelated placements are kept.
+    # Unmanaged images are never replaced by a routine metadata run.
+    # Only an explicit creative-only apply can replace a single creative slot.
+    creative_ids = {x["id"] for x in existing if x["attributes"].get("category") == CREATIVE_CAT}
     for (typ,group),g in groups.items():
         g["current"]=placements(api,loc,typ,group)
     for (typ,group),g in groups.items():
         desired={a["name"] for a in g["assets"]}
         if len(g["current"]) > g["limit"]: raise ValueError("Unexpected existing placement count")
+        g["replace"] = None
         if any(by_id.get(image_id(p)) not in desired for p in g["current"]):
-            raise ValueError("Unmanaged media found; will not overwrite")
+            if (replace_creatives and typ in {HEADER, SEARCH_RESULTS} and g["limit"] == 1
+                and len(g["current"]) == 1 and image_id(g["current"][0]) in creative_ids):
+                g["replace"] = g["current"][0]
+                print(f"Authorized creative-only replacement: {typ}/{group}; preserving old library asset", flush=True)
+            else:
+                raise ValueError(f"Unmanaged media found in {typ}/{group}; will not overwrite")
         print(f"{typ}/{group}: {len(g['assets'])} desired, {len(g['current'])} existing",flush=True)
     if not apply:
         print("Read-only asset preview; no upload or placement")
@@ -204,6 +265,12 @@ def sync(api, config, assets, apply):
         images[a["name"]] = wait_ready(api,images[a["name"]],a,allowed)
     for (typ,group),g in groups.items():
         current = placements(api,loc,typ,group)
+        if g["replace"]:
+            current = replace_creative_placement(api,loc,typ,group,g["replace"],images[g["assets"][0]["name"]]["id"])
+        elif (replace_creatives and typ == SEARCH_RESULTS and g["limit"] == 1 and not g["current"]
+              and len(current) == 1 and image_id(current[0]) in {images[a["name"]]["id"] for a in assets if a["device"] == "promo"}):
+            # Apple may reuse the just-uploaded universal header in search.
+            current = replace_creative_placement(api,loc,typ,group,current[0],images[g["assets"][0]["name"]]["id"])
         p_by_img = {image_id(p):p["id"] for p in current}
         if len(p_by_img)!=len(current) or set(p_by_img)-{images[a["name"]]["id"] for a in g["assets"]}: raise ValueError("Placement state changed unexpectedly")
         order = []
@@ -223,8 +290,17 @@ def sync(api, config, assets, apply):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["validate","preview","apply"]);args=p.parse_args()
-    assets=load_assets()
+    p=argparse.ArgumentParser()
+    p.add_argument("mode",choices=["validate","preview","apply"])
+    p.add_argument("--creative-only",action="store_true",help="Sync only the reviewed header and search image")
+    p.add_argument("--replace-creatives",action="store_true",help="Explicitly authorize replacement of single-slot header/search placements only")
+    args=p.parse_args()
+    if args.replace_creatives and not args.creative_only:
+        p.error("--replace-creatives requires --creative-only")
+    creatives=load_creative_assets()
+    if args.creative_only and not creatives:
+        raise ValueError("No reviewed creative pair")
+    assets=creatives if args.creative_only else load_assets()+creatives
     config=listing.validate(json.loads((ROOT/"listing.json").read_text()))
     if args.mode=="validate":
         print(f"Validated {len(assets)} RGB PNG assets.");return
@@ -232,7 +308,7 @@ def main():
         k=Path(d)/"AuthKey.p8";k.write_text(os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].replace("\r","").strip()+"\n");k.chmod(0o600)
         api = listing.Apple(os.environ["APP_STORE_CONNECT_ISSUER_ID"],os.environ["APP_STORE_CONNECT_KEY_ID"],k)
         listing.resolve_app(api, config)
-        sync(api,config,assets,args.mode=="apply")
+        sync(api,config,assets,args.mode=="apply",args.replace_creatives)
 
 
 if __name__=="__main__":

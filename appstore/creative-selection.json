@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "locale": "en-US",
+  "artwork": "Original Good Family marketing composition using approved icon and authentic synthetic profile capture",
+  "sources": {
+    "icon": {
+      "repo": "phillipfisher/Good.Games",
+      "path": "assets/icons/candidates/good-family/appicon-1024.png",
+      "sha256": "9c421e66fc1d60dd736ca2373bae0db259969571d3ae6205513998625d27bf63"
+    },
+    "screen": {
+      "run": "https://github.com/phillipfisher/Good.Family/actions/runs/51716476820",
+      "path": "raw/01-family.png",
+      "sha256": "4122ac2f7a18ab58d4c053abc6c155bc64bb0c181ca3d66077f914515012227b",
+      "note": "Previously visually reviewed synthetic sample-family home screen, captured before 1.0.0; no real family data."
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/promo/GoodFamily-Universal-5244x2950.png",
+      "device": "promo",
+      "dimensions": [
+        5244,
+        2950
+      ],
+      "sha256": "cf707541969297839c30a8a43d47b625fe9abdf5d2355f15440fe92cb0014565"
+    },
+    {
+      "path": "assets/search/GoodFamily-Search-Family-1920x1280.png",
+      "device": "search",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "sha256": "a3968d74f6615c275d92411890b38746483f6ca708c45437652495f460209e97"
+    }
+  ]
+}
