@@ -38,6 +38,17 @@
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.62" Color="#24694A" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FAF7F0" BaseSize="160,160" />
   </ItemGroup>
+  <!-- Text for translation, with a typed accessor, as in Good Pixel. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings\AppResources.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Good.Family.App.Resources.Strings</StronglyTypedNamespace>
+      <StronglyTypedClassName>AppResources</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+    <Using Include="Good.Family.App.Resources.Strings" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
     <PackageReference Include="SkiaSharp.Views.Maui.Controls" />
@@ -46,4 +57,6 @@
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <BundleResource Include="Platforms\iOS\Resources\PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
   </ItemGroup>
+  <!-- The XAML compiler's first pass needs the typed resource accessor, which is normally generated later. -->
+  <Target Name="GoodFamilyResourcesBeforeXaml" BeforeTargets="MarkupCompilePass1" DependsOnTargets="ResolveAssemblyReferences;PrepareResourceNames;CoreResGen" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />
 </Project>

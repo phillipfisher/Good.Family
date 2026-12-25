@@ -3,23 +3,24 @@
     x:Class="Good.Family.App.Pages.HomePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Good Family">
+    xmlns:s="clr-namespace:Good.Family.App.Resources.Strings"
+    Title="{x:Static s:AppResources.AppName}">
     <ContentPage.ToolbarItems>
-        <ToolbarItem AutomationId="settings" Clicked="OnSettings" Text="Settings" />
+        <ToolbarItem AutomationId="settings" Clicked="OnSettings" Text="{x:Static s:AppResources.Settings}" />
     </ContentPage.ToolbarItems>
     <ScrollView>
         <VerticalStackLayout Padding="20" MaximumWidthRequest="720" Spacing="14">
-            <Label Style="{StaticResource Heading}" Text="Your family" />
-            <Label x:Name="EmptyLabel" IsVisible="False" Style="{StaticResource Hint}" Text="Nobody here yet. Add a family member, or just start a Good Games title and it will create a player for you." />
+            <Label Style="{StaticResource Heading}" Text="{x:Static s:AppResources.YourFamily}" />
+            <Label x:Name="EmptyLabel" IsVisible="False" Style="{StaticResource Hint}" Text="{x:Static s:AppResources.HomeEmpty}" />
             <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{DynamicResource FamilyDanger}" />
-            <Button x:Name="RetryButton" Clicked="OnRetry" HorizontalOptions="Start" IsVisible="False" Style="{StaticResource FamilySecondary}" Text="Try again" />
+            <Button x:Name="RetryButton" Clicked="OnRetry" HorizontalOptions="Start" IsVisible="False" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.TryAgain}" />
             <VerticalStackLayout x:Name="Members" Spacing="10" />
-            <Button AutomationId="add-member" Clicked="OnAdd" Style="{StaticResource FamilyPrimary}" Text="Add family member" />
+            <Button AutomationId="add-member" Clicked="OnAdd" Style="{StaticResource FamilyPrimary}" Text="{x:Static s:AppResources.AddFamilyMember}" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="12">
-                <Button AutomationId="family-pin-page" Clicked="OnFamilyPin" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Family PIN" />
-                <Button Grid.Column="1" AutomationId="backup-page" Clicked="OnBackup" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Backup &amp; Restore" />
-                <Button Grid.Row="1" AutomationId="archived-page" Clicked="OnArchived" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Archived" />
-                <Button Grid.Row="1" Grid.Column="1" AutomationId="catalog-page" Clicked="OnCatalog" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="Game Catalog" />
+                <Button AutomationId="family-pin-page" Clicked="OnFamilyPin" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.FamilyPin}" />
+                <Button Grid.Column="1" AutomationId="backup-page" Clicked="OnBackup" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.BackupAndRestore}" />
+                <Button Grid.Row="1" AutomationId="archived-page" Clicked="OnArchived" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.Archived}" />
+                <Button Grid.Row="1" Grid.Column="1" AutomationId="catalog-page" Clicked="OnCatalog" Padding="8,12" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.GameCatalog}" />
             </Grid>
         </VerticalStackLayout>
     </ScrollView>

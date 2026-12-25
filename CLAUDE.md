@@ -1,12 +1,21 @@
-# Claude Code — start here
+# Claude Code: start here
 
-Implement Good Family and Good.Family.Client as a production project, not a disposable proof of concept.
+Good Family is a working app with released test builds, not a scaffold. Protect the people already using it.
 
-1. Read AGENTS.md, README.md and every document linked there.
-2. Check out this repository and sibling Good.Frame (phillipfisher/Good.Frame); read its AGENTS.md, CLAUDE.md and integration/catalog documents. Consult phillipfisher/GoodPixel on main for the actual tooling and existing app signing/package identifiers. Do not modify GoodPixel in this initial project.
-3. Start with phase 1 in docs/IMPLEMENTATION.md. Agree on stable IDs, client API boundaries, storage versioning, and two separately installed validation apps together with Good.Frame. Create the solution/project skeleton with a reproducible local package feed and useful tests.
-4. Implement phase 2 platform slice first. Demonstrate profile visibility and write/read consistency across the admin app and two independently packaged hosts, including relaunch, upgrade, uninstallation and Android standalone fallback. Document actual evidence or explicit blockers.
-5. Complete phases 3–8 iteratively. Finish an independently buildable/testable increment before proceeding, update docs/STATUS.md with evidence, and coordinate changes in both repos. Do not fake art, platform results, release status or supported features.
-6. Run appropriate builds/tests and present a concise summary, test outputs, risks, and any decisions needed. Commit to main and push; the owner does not want PRs. Do not publish apps or packages automatically.
+1. Read [AGENTS.md](AGENTS.md), then [docs/STATUS.md](docs/STATUS.md) for what is done, tested and open. Read the other documents that your task touches.
+2. Read the [Good.Games](https://github.com/phillipfisher/Good.Games) reference: its CLAUDE.md, AGENTS.md and the standards for your task. Note the exact commit and VERSION at the start, use that one throughout, and name it in your report.
+3. If the packages, catalog or shared storage are involved, read the current code of [Good.Frame](https://github.com/phillipfisher/Good.Frame) too. Check real APIs and versions; do not work from memory.
+4. Finish the task with tests, run the checks below, and update STATUS.md with what was really tested. Say plainly what was not.
+5. Commit to `main` and push, unless the owner asks for a pull request. Do not publish packages, upload builds or change signing without being asked.
 
-For local co-development, use an explicitly configured local NuGet feed or documented conditional project-reference arrangement. Never make a released package depend on a sibling filesystem path. The public package contract lives here; Good.Frame owns the framework adapter. No circular references.
+Good.Games, Good.Frame and the games are read-only from here unless the owner assigns them. Report changes they need instead of making them.
+
+## Checks
+
+```bash
+dotnet test --project tests/Good.Family.Core.Tests      # also .Storage.Tests and .Client.Tests
+bash eng/sync-catalog.sh --check
+dotnet build src/Good.Family.App -f net11.0-android     # also net11.0-ios and, on Windows, net11.0-windows10.0.19041.0
+```
+
+CI also runs Good.Frame's tests against the packages built from the change.

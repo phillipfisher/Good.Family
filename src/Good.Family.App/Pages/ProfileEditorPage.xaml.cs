@@ -7,11 +7,11 @@ public partial class ProfileEditorPage : ContentPage
 {
     private static readonly (string Text, AutoLockDelay Value)[] Locks =
     [
-        ("Immediately", AutoLockDelay.Immediately),
-        ("After 1 minute", AutoLockDelay.OneMinute),
-        ("After 5 minutes", AutoLockDelay.FiveMinutes),
-        ("After 15 minutes", AutoLockDelay.FifteenMinutes),
-        ("Never while the game stays open", AutoLockDelay.Never),
+        (AppResources.LockImmediately, AutoLockDelay.Immediately),
+        (AppResources.LockOneMinute, AutoLockDelay.OneMinute),
+        (AppResources.LockFiveMinutes, AutoLockDelay.FiveMinutes),
+        (AppResources.LockFifteenMinutes, AutoLockDelay.FifteenMinutes),
+        (AppResources.LockNever, AutoLockDelay.Never),
     ];
 
     private readonly AppServices _services;
@@ -23,6 +23,7 @@ public partial class ProfileEditorPage : ContentPage
     private AvatarRef _avatar;
     private byte[]? _newPhoto;
     private bool _dirty;
+    private bool _closing;
 
     public ProfileEditorPage(AppServices services, ProfileDetails? profile, GameCatalog catalog, Func<Task> closed)
     {
@@ -31,7 +32,7 @@ public partial class ProfileEditorPage : ContentPage
         _original = profile;
         _closed = closed;
         InitializeComponent();
-        TitleLabel.Text = profile is null ? "Add family member" : "Edit profile";
+        TitleLabel.Text = profile is null ? AppResources.AddFamilyMember : AppResources.EditProfile;
         ExistingActions.IsVisible = profile is not null;
         NameEntry.Text = profile?.Name;
         Pin.Pin = profile?.Pin;
@@ -45,8 +46,8 @@ public partial class ProfileEditorPage : ContentPage
         ShowAvatar();
 
         var combined = profile?.Combined ?? WeeklyAllowance.Unlimited;
-        CombinedLimits.Children.Add(_weekday = new LimitPicker("All games, Weekdays", combined.Weekday));
-        CombinedLimits.Children.Add(_weekend = new LimitPicker("All games, Weekends", combined.Weekend));
+        CombinedLimits.Children.Add(_weekday = new LimitPicker(AppResources.AllGames, AppResources.Weekdays, combined.Weekday));
+        CombinedLimits.Children.Add(_weekend = new LimitPicker(AppResources.AllGames, AppResources.Weekends, combined.Weekend));
         _weekday.Changed += OnEdited;
         _weekend.Changed += OnEdited;
 
@@ -69,10 +70,10 @@ public partial class ProfileEditorPage : ContentPage
     {
         var allowed = new Switch { IsToggled = !policy.Blocked, VerticalOptions = LayoutOptions.Center, AutomationId = "allow-" + game.Id };
         allowed.SetDynamicResource(Switch.OnColorProperty, "FamilyAccent");
-        SemanticProperties.SetDescription(allowed, $"{game.Name} allowed");
-        var state = new Label { Text = policy.Blocked ? "Blocked" : "Allowed", VerticalOptions = LayoutOptions.Center };
-        var weekday = new LimitPicker($"{game.Name}, Weekdays", policy.Allowance.Weekday);
-        var weekend = new LimitPicker($"{game.Name}, Weekends", policy.Allowance.Weekend);
+        SemanticProperties.SetDescription(allowed, Labels.Format(AppResources.A11yGameAllowed, game.Name));
+        var state = new Label { Text = policy.Blocked ? AppResources.Blocked : AppResources.Allowed, VerticalOptions = LayoutOptions.Center };
+        var weekday = new LimitPicker(game.Name, AppResources.Weekdays, policy.Allowance.Weekday);
+        var weekend = new LimitPicker(game.Name, AppResources.Weekends, policy.Allowance.Weekend);
         weekday.Changed += OnEdited;
         weekend.Changed += OnEdited;
         var limits = new VerticalStackLayout { Spacing = 8, IsVisible = !policy.Blocked, Children = { weekday, weekend } };
@@ -80,16 +81,16 @@ public partial class ProfileEditorPage : ContentPage
         {
             // Limits of a blocked game are hidden, not lost.
             limits.IsVisible = e.Value;
-            state.Text = e.Value ? "Allowed" : "Blocked";
+            state.Text = e.Value ? AppResources.Allowed : AppResources.Blocked;
             _dirty = true;
         };
         _games[game.Id] = (allowed, weekday, weekend);
 
         var note = game.Status switch
         {
-            GameStatus.Planned => "Planned",
-            GameStatus.Retired => "Retired",
-            null => game.Description,
+            GameStatus.Planned => AppResources.Planned,
+            GameStatus.Retired => AppResources.Retired,
+            null => AppResources.NotInCatalog,
             _ => null,
         };
         var title = new VerticalStackLayout { VerticalOptions = LayoutOptions.Center, Children = { new Label { Text = game.Name, FontAttributes = FontAttributes.Bold } } };
@@ -130,7 +131,7 @@ public partial class ProfileEditorPage : ContentPage
 
     private async Task CancelAsync()
     {
-        if (!_dirty || await DisplayAlertAsync("Discard changes?", "Your changes to this profile haven't been saved.", "Discard", "Keep editing"))
+        if (!_dirty || await DisplayAlertAsync(AppResources.DiscardTitle, AppResources.DiscardText, AppResources.Discard, AppResources.KeepEditing))
         {
             await CloseAsync();
         }
@@ -138,6 +139,12 @@ public partial class ProfileEditorPage : ContentPage
 
     private async Task CloseAsync()
     {
+        if (_closing)
+        {
+            return;
+        }
+
+        _closing = true;
         await Navigation.PopModalAsync();
         await _closed();
     }
@@ -178,7 +185,7 @@ public partial class ProfileEditorPage : ContentPage
 
     private async void OnArchive(object? sender, EventArgs e)
     {
-        if (await DisplayAlertAsync($"Archive {_original!.Name}?", "The profile disappears from games until you restore it. Its settings and all saved games are kept. Unsaved edits on this page are discarded.", "Archive", "Cancel")
+        if (await DisplayAlertAsync(Labels.Format(AppResources.ArchiveTitle, _original!.Name), AppResources.ArchiveText, AppResources.Archive, AppResources.Cancel)
             && await this.TryAsync(() => _services.Store.SetArchivedAsync(_original.Id, true)))
         {
             await CloseAsync();
@@ -197,8 +204,8 @@ public partial class ProfileEditorPage : ContentPage
 internal static class DeleteConfirmation
 {
     public static Task<bool> AskAsync(Page page, ProfileDetails profile) => page.DisplayAlertAsync(
-        $"Permanently delete {profile.Name}?",
-        "The profile, PIN, photo and limits are removed and can't be recovered without a backup. Saved games stay on the device, but only a backup of this profile can reconnect them. Archiving is reversible.",
-        "Delete permanently",
-        "Cancel");
+        Labels.Format(AppResources.DeleteTitle, profile.Name),
+        AppResources.DeleteText,
+        AppResources.DeletePermanently,
+        AppResources.Cancel);
 }

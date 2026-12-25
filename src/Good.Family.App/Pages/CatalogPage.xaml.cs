@@ -22,9 +22,9 @@ public partial class CatalogPage : ContentPage
         {
             var status = game.Status switch
             {
-                GameStatus.Released => "Released",
-                GameStatus.Planned => "Planned",
-                _ => "Retired",
+                GameStatus.Released => AppResources.Released,
+                GameStatus.Planned => AppResources.Planned,
+                _ => AppResources.Retired,
             };
             Items.Children.Add(new Border
             {
@@ -35,19 +35,19 @@ public partial class CatalogPage : ContentPage
                     Spacing = 4,
                     Children =
                     {
-                        new Label { Text = $"{game.Name} · {status}", FontAttributes = FontAttributes.Bold },
+                        new Label { Text = Labels.Format(AppResources.CatalogTitle, game.Name, status), FontAttributes = FontAttributes.Bold },
                         new Label { Text = game.Description, Style = (Style)Application.Current.Resources["Hint"] },
                     },
                 },
             });
         }
 
-        StatusLabel.Text = $"Last check: {When(state.LastAttempt)}\nLast update: {When(state.LastSuccess)}\nList version {catalog.Revision}";
+        StatusLabel.Text = Labels.Format(AppResources.CatalogStatus, When(state.LastAttempt), When(state.LastSuccess), catalog.Revision);
         ErrorLabel.Text = state.LastError;
         ErrorLabel.IsVisible = state.LastError is not null;
     });
 
-    private static string When(DateTimeOffset? time) => time?.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture) ?? "never";
+    private static string When(DateTimeOffset? time) => time?.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture) ?? AppResources.Never;
 
     private async void OnRefresh(object? sender, EventArgs e)
     {

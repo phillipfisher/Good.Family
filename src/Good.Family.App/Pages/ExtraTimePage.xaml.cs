@@ -14,12 +14,12 @@ public partial class ExtraTimePage : ContentPage
         _services = services;
         _profileId = profile.Id;
         InitializeComponent();
-        TitleLabel.Text = $"Extra time today for {profile.Name}";
+        TitleLabel.Text = Labels.Format(AppResources.ExtraTimeFor, profile.Name);
         foreach (var choice in TimeGrant.Choices)
         {
             var button = new Button
             {
-                Text = choice.Minutes is { } m ? $"+{m} min" : "Unlimited today",
+                Text = choice.Minutes is { } m ? Labels.Format(AppResources.AddMinutes, m) : AppResources.UnlimitedToday,
                 Style = (Style)Application.Current!.Resources["FamilySecondary"],
                 Margin = new Thickness(0, 0, 8, 8),
             };
@@ -27,7 +27,7 @@ public partial class ExtraTimePage : ContentPage
             Choices.Children.Add(button);
         }
 
-        ScopePicker.Items.Add("All games together");
+        ScopePicker.Items.Add(AppResources.AllGamesTogether);
         _ = LoadGamesAsync();
     }
 
@@ -53,9 +53,9 @@ public partial class ExtraTimePage : ContentPage
     private async Task ChangeAsync(Func<Task<AllowanceToday>> action) => await this.TryAsync(async () =>
     {
         var today = await action();
-        StatusLabel.Text = today.Limit is null ? "No limit today, so extra time isn't needed."
-            : today.Exception.Unlimited ? "Unlimited for the rest of today."
-            : $"{PageActions.Describe(TimeSpan.FromMinutes(Math.Ceiling(today.Remaining!.Value.TotalMinutes)))} left today.";
+        StatusLabel.Text = today.Limit is null ? AppResources.NoLimitToday
+            : today.Exception.Unlimited ? AppResources.UnlimitedRestOfToday
+            : Labels.Format(AppResources.LeftToday, PageActions.Describe(TimeSpan.FromMinutes(Math.Ceiling(today.Remaining!.Value.TotalMinutes))));
         Choices.IsVisible = today.Limit is not null && !today.Exception.Unlimited;
         ClearButton.IsVisible = today.Exception != DailyExtra.None;
         SemanticScreenReader.Default.Announce(StatusLabel.Text);

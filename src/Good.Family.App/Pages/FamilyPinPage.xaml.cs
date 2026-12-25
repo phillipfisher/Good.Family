@@ -14,7 +14,7 @@ public partial class FamilyPinPage : ContentPage
     private async void OnSave(object? sender, EventArgs e) => await this.TryAsync(async () =>
     {
         await _services.Store.SetFamilyPinAsync(Pin.Pin);
-        StatusLabel.Text = string.IsNullOrEmpty(Pin.Pin) ? "The Family PIN is off." : "Saved.";
+        StatusLabel.Text = string.IsNullOrEmpty(Pin.Pin) ? AppResources.FamilyPinOff : AppResources.Saved;
         SemanticScreenReader.Default.Announce(StatusLabel.Text);
     });
 }

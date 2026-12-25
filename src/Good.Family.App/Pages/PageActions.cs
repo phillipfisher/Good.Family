@@ -14,11 +14,11 @@ internal static class PageActions
         }
         catch (Exception ex) when (ex is FamilyStoreException or BackupFormatException or ArgumentException)
         {
-            await page.DisplayAlertAsync("That didn't work", Message(ex), "OK");
+            await page.DisplayAlertAsync(AppResources.ErrorTitle, Message(ex), AppResources.Ok);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await page.DisplayAlertAsync("That didn't work", "The file or storage could not be used. Nothing was changed.", "OK");
+            await page.DisplayAlertAsync(AppResources.ErrorTitle, AppResources.ErrorFile, AppResources.Ok);
         }
 
         return false;
@@ -28,9 +28,9 @@ internal static class PageActions
         ? a.Message.Split(" (Parameter", StringSplitOptions.None)[0]
         : ex.Message;
 
-    public static string Describe(TimeSpan? limit) => limit is not { } t ? "Unlimited"
-        : t == TimeSpan.Zero ? "No time"
-        : t.TotalMinutes < 60 ? $"{t.TotalMinutes:0} min"
-        : t.Minutes == 0 ? $"{(int)t.TotalHours} h"
-        : $"{(int)t.TotalHours} h {t.Minutes} min";
+    public static string Describe(TimeSpan? limit) => limit is not { } t ? AppResources.Unlimited
+        : t == TimeSpan.Zero ? AppResources.NoTime
+        : t.TotalMinutes < 60 ? Labels.Format(AppResources.Minutes, Math.Round(t.TotalMinutes))
+        : t.Minutes == 0 ? Labels.Format(AppResources.Hours, (int)t.TotalHours)
+        : Labels.Format(AppResources.HoursAndMinutes, (int)t.TotalHours, t.Minutes);
 }

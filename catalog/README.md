@@ -1,3 +1,7 @@
-# Bundled offline catalog
+# Bundled catalog
 
-Initial snapshot of the canonical Good.Frame catalog at https://github.com/phillipfisher/Good.Frame/blob/main/catalog/games.json. Bundle this data and schema into the Family app as first-launch/offline fallback. Keep the build-time snapshot synchronized with an explicitly pinned canonical revision, not live download at build time. Runtime refresh is optional, daily while running or on demand; validate and atomically cache. Good.Frame remains the sole authoritative editor. Do not create conflicting IDs or edit this copy independently.
+A copy of [Good.Frame's official catalog](https://github.com/phillipfisher/Good.Frame/blob/main/catalog/games.json), used on first launch and offline. `good-frame.ref` holds the exact commit it came from.
+
+To update it, change `good-frame.ref` and run `bash eng/sync-catalog.sh`. CI fails if the copy and the pinned commit differ. Never edit the copy: Good.Frame decides names, status and the permanent game IDs.
+
+This is not the [Good.Games portfolio list](https://github.com/phillipfisher/Good.Games/blob/main/catalog/games.json), which also contains Good Family and must never be loaded by the app.

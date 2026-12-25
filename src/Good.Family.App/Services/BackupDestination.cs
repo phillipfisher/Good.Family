@@ -39,7 +39,7 @@ public static class BackupDestination
     public static async Task<bool> SaveAsync(string path, CancellationToken cancellationToken = default)
     {
         var picker = new Windows.Storage.Pickers.FileSavePicker { SuggestedFileName = Path.GetFileNameWithoutExtension(path) };
-        picker.FileTypeChoices.Add("Good Family backup", [Good.Family.Core.BackupFile.Extension]);
+        picker.FileTypeChoices.Add(AppResources.BackupFileType, [Good.Family.Core.BackupFile.Extension]);
         var window = (Microsoft.UI.Xaml.Window)Application.Current!.Windows[0].Handler!.PlatformView!;
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(window));
         if (await picker.PickSaveFileAsync() is not { } file)
@@ -58,7 +58,7 @@ public static class BackupDestination
     {
         // The iOS share sheet includes Save to Files. It does not report whether the parent completed it.
         cancellationToken.ThrowIfCancellationRequested();
-        await Share.Default.RequestAsync(new ShareFileRequest("Good Family backup", new ShareFile(path)));
+        await Share.Default.RequestAsync(new ShareFileRequest(AppResources.BackupFileType, new ShareFile(path)));
         return true;
     }
 #endif

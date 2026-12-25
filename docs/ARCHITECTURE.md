@@ -4,11 +4,11 @@
 
 Good.Family.App → internal family core/storage; Good.Family.Client → family contracts/core/storage as needed; Good.Frame → Good.Family.Client; individual games → Good.Frame. Never reference Good.Frame from any family project. The official catalog is fetched as data, not as a runtime code dependency.
 
-Use C#, .NET MAUI, XAML, SQLite, System.Text.Json, DI, nullable reference types, async I/O, centralized package versions, GitHub Actions and xUnit v3. GoodPixel main at setup uses SDK 11.0.101, Microsoft.Maui.Controls 11.0.20 and xunit.v3 4.0.4. Check actual versions/workloads and build support before implementation; document and coordinate any necessary pin changes. Targets iPhone/iPad, Android and Windows. macOS outside initial scope.
+Use C#, .NET MAUI, XAML, SQLite, System.Text.Json, DI, nullable reference types, async I/O, centralized package versions, GitHub Actions and xUnit v3. Versions are pinned in global.json and Directory.Packages.props and match Good.Frame and GoodPixel; change them together. Targets iPhone/iPad, Android and Windows. macOS outside initial scope.
 
-Proposed projects (adjust implementation details without changing ownership):
+Projects:
 - src/Good.Family.Core — domain and policy/time logic, storage contracts, portable backup models.
-- src/Good.Family.Storage — migrations, SQLite repositories and platform adapters; choose minimal compatible package structure.
+- src/Good.Family.Storage — migrations, SQLite store and the Android provider protocol.
 - src/Good.Family.Client — public integration facade, MAUI reusable views, session and lifecycle orchestration. Package dependencies via NuGet, making client consumption straightforward.
 - src/Good.Family.App — admin UI, photos, backup, catalog refresh, Android central provider.
 - tests/Good.Family.Core.Tests, Storage.Tests, Client.Tests; integration harnesses alongside Good.Frame.

@@ -11,7 +11,7 @@ public partial class SettingsPage : ContentPage
     {
         _services = services;
         InitializeComponent();
-        VersionLabel.Text = $"Good Family {AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})";
+        VersionLabel.Text = Labels.Format(AppResources.AboutVersion, AppInfo.Current.VersionString, AppInfo.Current.BuildString);
         _ = LoadAsync();
     }
 
@@ -29,4 +29,8 @@ public partial class SettingsPage : ContentPage
             await this.TryAsync(() => _services.Store.SetStartupBehaviorAsync(e.Value ? StartupBehavior.RememberLastPlayer : StartupBehavior.AlwaysShowPicker));
         }
     }
+
+    private async void OnPrivacy(object? sender, EventArgs e) => await Navigation.PushAsync(InfoPage.Privacy());
+
+    private async void OnLicenses(object? sender, EventArgs e) => await Navigation.PushAsync(InfoPage.Licenses());
 }

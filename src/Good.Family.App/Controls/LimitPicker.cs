@@ -5,19 +5,19 @@ namespace Good.Family.App.Controls;
 /// <summary>Optional daily limit: unlimited, presets, or an exact number of minutes.</summary>
 public sealed class LimitPicker : ContentView
 {
-    private const string CustomText = "Custom…";
     private static readonly TimeSpan?[] Presets = [null, .. new[] { 0, 15, 30, 45, 60, 90, 120, 180, 240 }.Select(m => (TimeSpan?)TimeSpan.FromMinutes(m))];
     private readonly Picker _picker = new() { HorizontalOptions = LayoutOptions.Fill };
-    private readonly Entry _minutes = new() { Keyboard = Keyboard.Numeric, MaxLength = 4, IsVisible = false, Placeholder = "Minutes", WidthRequest = 110 };
+    private readonly Entry _minutes = new() { Keyboard = Keyboard.Numeric, MaxLength = 4, IsVisible = false, Placeholder = AppResources.MinutesPlaceholder, WidthRequest = 110 };
 
-    public LimitPicker(string label, TimeSpan? value)
+    public LimitPicker(string subject, string days, TimeSpan? value)
     {
+        var label = Labels.Format(AppResources.A11yLimit, subject, days);
         foreach (var preset in Presets)
         {
             _picker.Items.Add(PageActions.Describe(preset));
         }
 
-        _picker.Items.Add(CustomText);
+        _picker.Items.Add(AppResources.CustomLimit);
         var index = Array.IndexOf(Presets, value);
         _picker.SelectedIndex = index >= 0 ? index : Presets.Length;
         _minutes.IsVisible = index < 0;
@@ -29,14 +29,14 @@ public sealed class LimitPicker : ContentView
         };
         _minutes.TextChanged += (_, _) => Changed?.Invoke(this, EventArgs.Empty);
         SemanticProperties.SetDescription(_picker, label);
-        SemanticProperties.SetDescription(_minutes, $"{label}, minutes");
+        SemanticProperties.SetDescription(_minutes, Labels.Format(AppResources.A11yLimitMinutes, label));
 
         var grid = new Grid
         {
             ColumnSpacing = 10,
             ColumnDefinitions = [new ColumnDefinition(new GridLength(96)), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto)],
         };
-        grid.Add(new Label { Text = label.Split(", ")[^1], VerticalOptions = LayoutOptions.Center });
+        grid.Add(new Label { Text = days, VerticalOptions = LayoutOptions.Center });
         grid.Add(_picker, 1);
         grid.Add(_minutes, 2);
         Content = grid;
@@ -53,6 +53,6 @@ public sealed class LimitPicker : ContentView
 
         return int.TryParse(_minutes.Text, out var minutes) && minutes is >= 0 and <= 1440
             ? TimeSpan.FromMinutes(minutes)
-            : throw new ArgumentException("A custom limit must be between 0 and 1440 minutes.");
+            : throw new ArgumentException(AppResources.CustomLimitRange);
     }
 }

@@ -1,6 +1,6 @@
 # Screen and interaction design
 
-Design direction: calm, profile-centric, family-friendly, light neutral surfaces and simple controls; no monetization or marketing clutter. Prototype palette (not mandatory brand tokens): warm off-white, deep green accent, charcoal text. Use native accessible text sizes, focus, screen reader names and touch targets. Responsive layouts for phone portrait/landscape, tablets and Windows. Every game can theme the shared picker/PIN/limit components to its own aesthetic. Keep all controls functional; no fake buttons.
+Design direction: calm, profile-centric, family-friendly, light neutral surfaces and simple controls; no monetization or marketing clutter. The shared [UI](https://github.com/phillipfisher/Good.Games/blob/main/docs/UI-STANDARDS.md), [accessibility](https://github.com/phillipfisher/Good.Games/blob/main/docs/ACCESSIBILITY.md) and [brand](https://github.com/phillipfisher/Good.Games/blob/main/docs/BRAND.md) standards apply. The palette (warm off-white, deep green accent, charcoal text) is Good Family's own; Good.Games has approved icon colors only, no UI colors. Use native accessible text sizes, focus, screen reader names and touch targets. Responsive layouts for phone portrait/landscape, tablets and Windows. Every game can theme the shared picker/PIN/limit components to its own aesthetic. Keep all controls functional; no fake buttons.
 
 ## Good Family home
 
@@ -13,7 +13,7 @@ Design direction: calm, profile-centric, family-friendly, light neutral surfaces
     Family PIN     Backup & Restore
     Archived       Game Catalog
 
-Top-level profile list is central. Selecting card opens one scrollable editor. Settings includes shared startup preference and relevant app info. No playtime history or scheduled-hours screens. No installed-game badges or detection.
+Top-level profile list is central. Selecting card opens one scrollable editor. Settings includes shared startup preference, version, privacy and license information, all readable offline. No playtime history or scheduled-hours screens. No installed-game badges or detection.
 
 ## Single scrollable profile editor
 

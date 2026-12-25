@@ -1,17 +1,6 @@
-# Coordinated implementation and acceptance plan
+# Acceptance checks
 
-Phase gating means build real production increments, not throwaway proof of concept. Work with sibling Good.Frame, maintaining synchronized client contract and local packages. Do not edit existing production games or ship binaries until these gates are satisfied.
-
-| Phase | Deliverable / gate |
-|---|---|
-| 1 | Solutions, SDK pin, package references, API and schema v1 design, CI, synthetic tests and docs. Confirm actual GoodPixel stack, App Group/Android authority/signing/Windows package requirements and backup/catalog schema. |
-| 2 | Cross-app vertical slice: actual signed Family app and 2 independently packaged Good.Frame sample hosts discover/create/update one GUID, observe revisions, save independent state, demonstrate native storage and Android no-provider/migration behavior. Record real devices/config and limitations. |
-| 3 | Profile admin, default, lifecycle, archives/deletion, PINs, retry delay, locking, original avatar assets/local photo import, themed picker. |
-| 4 | Catalog refresh/cache/manual status, ID policies, permitted/blocked UI, enforcement on profile/session changes. |
-| 5 | Combined/per-game weekday/weekend accounting, 04:00 reset, checkpoints, five-minute warning, safe stop and Family PIN grants. |
-| 6 | Validated logical backup/export, restore/merge conflict handling, plaintext PIN/photo round trip, identity-only data ownership. |
-| 7 | Harden reusable client UI and Good.Frame integration, versioned NuGet builds, host sample, localized/accessibility-ready views and migration guidance. |
-| 8 | Platform/update/install/uninstall/device matrix, concurrent load, regression/manual UI checks, package/release instructions. No automatic publication. |
+Phases 1 to 7 of the original plan are finished; [STATUS.md](STATUS.md) has the evidence. Phase 8, production validation, is still open. The lists below remain the checks for it and for later changes. For a release, also use the [Good.Games release checklist](https://github.com/phillipfisher/Good.Games/blob/main/docs/RELEASE-CHECKLIST.md).
 
 ## Required automated tests (xUnit v3)
 

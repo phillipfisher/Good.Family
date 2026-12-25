@@ -2,17 +2,18 @@
 <ContentPage
     x:Class="Good.Family.App.Pages.ExtraTimePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:s="clr-namespace:Good.Family.App.Resources.Strings">
     <ScrollView>
         <VerticalStackLayout Padding="20" MaximumWidthRequest="560" Spacing="14">
             <Label x:Name="TitleLabel" Style="{StaticResource Heading}" />
-            <Label Style="{StaticResource Hint}" Text="Applies until 4 AM. Everyday limits don't change, and a blocked game stays blocked. Only the limit you choose here is raised; the other one still applies." />
-            <Label Text="Which limit?" />
-            <Picker x:Name="ScopePicker" SelectedIndexChanged="OnScope" SemanticProperties.Description="Which limit" />
+            <Label Style="{StaticResource Hint}" Text="{x:Static s:AppResources.ExtraTimeIntro}" />
+            <Label Text="{x:Static s:AppResources.WhichLimit}" />
+            <Picker x:Name="ScopePicker" SelectedIndexChanged="OnScope" SemanticProperties.Description="{x:Static s:AppResources.A11yWhichLimit}" />
             <Label x:Name="StatusLabel" SemanticProperties.HeadingLevel="Level3" />
             <FlexLayout x:Name="Choices" Wrap="Wrap" />
-            <Button x:Name="ClearButton" Clicked="OnClear" Style="{StaticResource FamilySecondary}" Text="Remove today's extra time" />
-            <Button Clicked="OnClose" Style="{StaticResource FamilyPrimary}" Text="Close" />
+            <Button x:Name="ClearButton" Clicked="OnClear" Style="{StaticResource FamilySecondary}" Text="{x:Static s:AppResources.RemoveExtraTime}" />
+            <Button Clicked="OnClose" Style="{StaticResource FamilyPrimary}" Text="{x:Static s:AppResources.Close}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

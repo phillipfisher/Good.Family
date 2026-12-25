@@ -8,6 +8,7 @@ public partial class AvatarPickerPage : ContentPage
 {
     private readonly AvatarRef _current;
     private readonly Action<AvatarRef, byte[]?> _chosen;
+    private bool _closing;
 
     public AvatarPickerPage(AvatarRef current, Action<AvatarRef, byte[]?> chosen)
     {
@@ -22,9 +23,15 @@ public partial class AvatarPickerPage : ContentPage
             _ = picture.ShowAsync(new AvatarRef(AvatarKind.Illustration, avatar.Id), () => Task.FromResult<byte[]?>(null));
             var button = new Button { Padding = 0, WidthRequest = 96, HeightRequest = 96, BackgroundColor = Colors.Transparent, CornerRadius = 48, BorderWidth = selected ? 4 : 0, AutomationId = "avatar-" + avatar.Id };
             button.SetDynamicResource(Button.BorderColorProperty, "FamilyAccent");
-            SemanticProperties.SetDescription(button, selected ? $"{avatar.Name}, selected" : avatar.Name);
+            SemanticProperties.SetDescription(button, selected ? Labels.Format(AppResources.A11ySelected, avatar.Name) : avatar.Name);
             button.Clicked += async (_, _) =>
             {
+                if (_closing)
+                {
+                    return; // A second tap would also close the editor underneath and lose its edits.
+                }
+
+                _closing = true;
                 _chosen(new AvatarRef(AvatarKind.Illustration, avatar.Id), null);
                 await Navigation.PopModalAsync();
             };
@@ -32,7 +39,14 @@ public partial class AvatarPickerPage : ContentPage
         }
     }
 
-    private async void OnCancel(object? sender, EventArgs e) => await Navigation.PopModalAsync();
+    private async void OnCancel(object? sender, EventArgs e)
+    {
+        if (!_closing)
+        {
+            _closing = true;
+            await Navigation.PopModalAsync();
+        }
+    }
 
     private async void OnPhoto(object? sender, EventArgs e) => await this.TryAsync(async () =>
     {
@@ -42,13 +56,21 @@ public partial class AvatarPickerPage : ContentPage
             return;
         }
 
-        await using var stream = await picked[0].OpenReadAsync();
         using var memory = new MemoryStream();
-        await stream.CopyToAsync(memory);
+        try
+        {
+            await using var stream = await picked[0].OpenReadAsync();
+            await stream.CopyToAsync(memory);
+        }
+        finally
+        {
+            TemporaryFiles.Forget(picked[0]);
+        }
+
         var bitmap = await Task.Run(() => PhotoNormalizer.Decode(memory.ToArray()));
         if (bitmap is null)
         {
-            await DisplayAlertAsync("That picture can't be used", "Choose a JPEG, PNG, HEIC or WebP photo.", "OK");
+            await DisplayAlertAsync(AppResources.PictureUnusable, AppResources.PictureUnusableHint, AppResources.Ok);
             return;
         }
 
