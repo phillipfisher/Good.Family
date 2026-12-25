@@ -1,0 +1,60 @@
+# Single-use owner-authorized release preparation. Never submit or publish.
+name: Good Family select TestFlight 4.1 and verify screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-release-4.1.yml']
+permissions:
+  contents: read
+jobs:
+  listing:
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Select verified Good Family TestFlight 1.0.0 build 4.1 and check store screenshots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Confirm exact latest tested build and ensure every reviewed screenshot is placed
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: python3 .github/scripts/good-games/app-store-select-build.py --expected-build 4.1 --apply --verify-screenshots
+  capture:
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Select verified Good Family TestFlight 1.0.0 build 4.1 and check store screenshots'
+    name: Refresh exact build 4.1 captures (${{ matrix.device }})
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad-13]
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 315760b664793fe4c56a5fa41467139c726257da
+          persist-credentials: false
+      - name: Capture production UI from verified TestFlight source
+        shell: bash
+        env:
+          CAPTURE_DEVICE: ${{ matrix.device }}
+          CAPTURE_DIR: ${{ github.workspace }}/artifacts/screenshots/${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '315760b664793fe4c56a5fa41467139c726257da'
+          mkdir -p "$CAPTURE_DIR"
+          bash .github/scripts/good-games/ios-screenshots.sh
+          test -s "$CAPTURE_DIR/capture.json"
+          shopt -s nullglob
+          raw=("$CAPTURE_DIR"/raw/*.png)
+          exports=("$CAPTURE_DIR"/store/*.png)
+          [[ ${#raw[@]} -ge 1 && ${#exports[@]} -ge 1 && ${#exports[@]} -le 10 ]]
+      - name: Preserve captures for visual review before any replacement
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: app-store-screenshots-${{ matrix.device }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/screenshots/${{ matrix.device }}/
+          if-no-files-found: error
+          retention-days: 14
