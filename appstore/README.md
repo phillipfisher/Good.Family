@@ -13,4 +13,6 @@ The marketing version in the app project and listing.json must match. The librar
 - Verify support and privacy pages on Good.Games.Website. The initial release needs no What's New text.
 - The owner alone submits for review and releases: manual release.
 
-Previous successful captures: [Screenshot Maker run 2](https://github.com/phillipfisher/Good.Family/actions/runs/51716476820) for 0.1.0. Eight images each; version 1.0.0 capture follows separately.
+Reviewed and committed store PNGs: [Screenshot Maker run 2](https://github.com/phillipfisher/Good.Family/actions/runs/51716476820) for 0.1.0. Eight images each, hashes in screenshot-selection.json. The marketing version changed without a visible UI change; new 1.0.0 capture is also queued. The existing 16 images have been visually inspected and chosen for the initial listing.
+
+App Store Connect app ID: 6851855875. [Prepare listing](https://appstoreconnect.apple.com/apps/6851855875). [Initial 1.0.0 release preparation](https://github.com/phillipfisher/Good.Family/actions/runs/51723877133).

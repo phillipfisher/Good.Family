@@ -1,0 +1,34 @@
+# Single-use initial release follow-up; no review submission or public release.
+name: Good Family 1.0.0 listing and screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/finish-1.0.0.yml']
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Finish Good Family 1.0.0 metadata and reviewed screenshots'
+    uses: phillipfisher/Good.Games/.github/workflows/app-store-metadata.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    with:
+      version: '1.0.0'
+      apply_changes: true
+      upload_screenshots: true
+    secrets:
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+  attach-processed-build:
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Finish Good Family 1.0.0 metadata and reviewed screenshots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Await and select the processed 1.0.0 build (no review submission)
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: python3 .github/scripts/good-games/app-store-listing.py attach --wait-minutes 60

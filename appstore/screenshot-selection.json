@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "captureVersion": "0.1.0",
+  "sourceSha": "72cf3ff2051293392ef92edf05e65bae26c26183",
+  "runId": 51716476820,
+  "reason": "Actual Release simulator captures reviewed 24 December 2026. The 1.0.0 change only modifies the marketing version and release automation; the selected screens contain no version label.",
+  "screenshots": [
+    {
+      "path": "assets/iphone/01-family.png",
+      "sha256": "8c8fd943c046bf8645bf013fdd39ae668b794052d79786de34781ec50df8cde7"
+    },
+    {
+      "path": "assets/iphone/02-profile.png",
+      "sha256": "0da55ff5057ecbc83d9f5bfcfd37759ca1aa358e739481d252624600bbc3760a"
+    },
+    {
+      "path": "assets/iphone/03-avatars.png",
+      "sha256": "baa3ef40e9753f6d8e6ba0fdc2a4c32a1d0b256cb6fade000c615eebbe9a51cc"
+    },
+    {
+      "path": "assets/iphone/04-limits.png",
+      "sha256": "4210b0502071d021691bbb48e74f95cb3a4877197943d0a272b1727ca0adac6b"
+    },
+    {
+      "path": "assets/iphone/05-games.png",
+      "sha256": "68c2f2de9d9e211296fe215e71c67432aaeda1c6743a30c66fd051b8ee84b28e"
+    },
+    {
+      "path": "assets/iphone/06-extra-time.png",
+      "sha256": "6fcff6b815ed30c7520c059af05ec3588efef6a6796c43bc25e576b4f318ede2"
+    },
+    {
+      "path": "assets/iphone/07-family-pin.png",
+      "sha256": "cb06e5aba9ef047b214d0c5b370abb556376cffa4a1200b5f2b1cea99b4b5030"
+    },
+    {
+      "path": "assets/iphone/08-backup.png",
+      "sha256": "de1c5f48d07edf84acd473cc67f47583c3e36830419688b7381076a269a533db"
+    },
+    {
+      "path": "assets/ipad/01-family.png",
+      "sha256": "13937e96c51ba5b4c0caf1f135734d716dd00914cf09a57ed4693f79688b3d5d"
+    },
+    {
+      "path": "assets/ipad/02-profile.png",
+      "sha256": "66cf7f1cf4097a4a1d38518ee2f92c048b3bf5b3c06af231c0a16efc2fb01363"
+    },
+    {
+      "path": "assets/ipad/03-avatars.png",
+      "sha256": "0fa9c3eb9e57b5ea1a0889d68b4c4bf349753646e53849cc9c06ef1a145fc117"
+    },
+    {
+      "path": "assets/ipad/04-limits.png",
+      "sha256": "dfb9674e94bb8631e31e42b8a571567833dae5c7e98b0a1c2e962cd3213c958d"
+    },
+    {
+      "path": "assets/ipad/05-games.png",
+      "sha256": "1bfa425733b5a2a20810baa0a543b9a1c86669421cbe77c26d6f53d062b62918"
+    },
+    {
+      "path": "assets/ipad/06-extra-time.png",
+      "sha256": "9e7bf2a60429a1ac1225bdc5b282996347c1bbac14d79db1c3878183befa7ad9"
+    },
+    {
+      "path": "assets/ipad/07-family-pin.png",
+      "sha256": "d823c62d895ff5a4421758267eb74e400a93336147ada7eac7c0857e02011e3b"
+    },
+    {
+      "path": "assets/ipad/08-backup.png",
+      "sha256": "42de3e378e042da844a8cf647af2688f41293ffaca13e57d5270e6d5b9215fef"
+    }
+  ]
+}

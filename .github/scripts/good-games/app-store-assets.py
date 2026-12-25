@@ -97,7 +97,7 @@ def targets(ref, asset):
                 if any(x in platform for x in ("MAC","TV","VISION","WATCH")): continue
             candidates.append((tid, group, compatible, policies[tid][group]))
         if asset["category"] == SCREEN_CAT and len(candidates) > 1:
-            preferred = [c for c in candidates if ("IPHONE_DYNAMIC_ISLAND_MEDIUM" in c[1] if asset["device"] == "iphone" else ("IPAD" in c[1] and ("LARGE" in c[1] or "13" in c[1])))]
+            preferred = [c for c in candidates if (("IPHONE_DYNAMIC_ISLAND_LARGE" in c[1] or "IPHONE" in c[1] and "69" in c[1]) if asset["device"] == "iphone" else ("IPAD" in c[1] and ("LARGE" in c[1] or "13" in c[1])))]
             if len(preferred) == 1: candidates = preferred
             else: raise ValueError(f"Ambiguous {asset['device']} placement: {[c[1] for c in candidates]}")
         result.extend(candidates)

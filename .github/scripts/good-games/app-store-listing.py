@@ -120,7 +120,7 @@ class Apple:
             # Do not print headers, tokens, raw responses, or credentials.
             try:
                 errors = json.load(e).get("errors", [])
-                codes = ", ".join(str(x.get("code", ""))[:100] for x in errors)
+                codes = ", ".join(str(x.get("code", ""))[:100] + (":" + x["source"]["pointer"] if re.fullmatch(r"/data/(?:attributes|relationships)/[A-Za-z0-9_/]+", x.get("source", {}).get("pointer", "")) else "") for x in errors)
             except (ValueError, AttributeError):
                 codes = ""
             raise RuntimeError(f"Apple {method} {u.path}: HTTP {e.code} {codes}") from None
@@ -278,9 +278,9 @@ def prepare_app_info(api):
     rating = api.request("GET", path + "/ageRatingDeclaration")["data"]
     desired = {"parentalControls": True}
     for name in ("advertising", "gambling", "lootBox", "messagingAndChat", "ageAssurance",
-                 "sharedLocation", "healthOrWellnessTopics", "socialMedia", "socialMediaAgeRestricted", "unrestrictedWebAccess", "userGeneratedContent"):
+                 "sharedLocation", "healthOrWellnessTopics", "datingAndRelationships", "socialMedia", "socialMediaAgeRestricted", "unrestrictedWebAccess", "userGeneratedContent"):
         desired[name] = False
-    for name in ("alcoholTobaccoOrDrugUseOrReferences", "contests", "datingAndRelationships", "gamblingSimulated",
+    for name in ("alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated",
                  "gunsOrOtherWeapons", "medicalOrTreatmentInformation", "profanityOrCrudeHumor",
                  "sexualContentGraphicAndNudity", "sexualContentOrNudity", "horrorOrFearThemes", "matureOrSuggestiveThemes",
                  "violenceCartoonOrFantasy", "violenceRealisticProlongedGraphicOrSadistic", "violenceRealistic"):
@@ -342,28 +342,52 @@ def prepare_review(api, config):
         raise RuntimeError("Review detail read-back mismatch")
     print("Verified review notes and demo-account setting; contact completeness:",
           all(actual.get(k) for k in contact_fields))
-    # Never replace a build someone has selected manually.
+    attach_build(api, config)
+    print("Nothing submitted for review or public release.")
+
+
+def attach_build(api, config):
+    """Attach only a processed build from the exact iOS prerelease version."""
+    root = "/v1/apps/" + APP_ID
+    v = exactly_one([v for v in api.list(root + "/appStoreVersions", **{"filter[platform]":"IOS","filter[versionString]":config["version"]})
+                     if v["attributes"]["versionString"] == config["version"]], "editable listing version")
+    if state(v) not in EDITABLE:
+        raise ValueError("Build cannot be selected on non-editable listing")
+    path = resource_path(v)
     selected = api.request("GET", path + "/relationships/build").get("data")
     if selected:
-        print("Existing selected build retained:", selected["id"])
-    else:
-        builds = api.list(root + "/builds", **{"filter[preReleaseVersion.version]":config["version"],
-                                              "filter[preReleaseVersion.platform]":"IOS",
-                                              "filter[processingState]":"VALID","sort":"-uploadedDate"})
-        valid = [b for b in builds if b["attributes"].get("processingState") == "VALID" and not b["attributes"].get("expired")]
-        if valid:
-            api.request("PATCH", path + "/relationships/build", {"data":{"type":"builds","id":valid[0]["id"]}})
-            if api.request("GET", path + "/relationships/build").get("data", {}).get("id") != valid[0]["id"]:
-                raise RuntimeError("Selected build read-back mismatch")
-            print("Selected processed build:", valid[0]["attributes"].get("version"))
-        else:
-            print("No processed 1.0.0 build yet; rerun after TestFlight processing.")
-    print("Nothing submitted for review or public release.")
+        print("Existing selected build retained:", selected["id"], flush=True)
+        return True
+    prereleases = api.list("/v1/preReleaseVersions", **{"filter[app]":APP_ID,"filter[platform]":"IOS","filter[version]":config["version"]})
+    prereleases = [p for p in prereleases if p["attributes"].get("version") == config["version"] and p["attributes"].get("platform") == "IOS"]
+    if not prereleases:
+        print("No matching iOS prerelease version yet.", flush=True)
+        return False
+    prerelease = exactly_one(prereleases, "matching iOS prerelease version")
+    builds = api.list("/v1/builds", **{"filter[app]":APP_ID,"filter[preReleaseVersion]":prerelease["id"],
+                                       "filter[processingState]":"VALID","filter[expired]":"false","sort":"-uploadedDate"})
+    valid = [b for b in builds if b["attributes"].get("processingState") == "VALID" and not b["attributes"].get("expired")
+             and b["attributes"].get("buildAudienceType") != "INTERNAL_ONLY"]
+    if not valid:
+        print("No processed matching build yet.", flush=True)
+        return False
+    # Recheck immediately before attaching, preserving a manual selection.
+    if api.request("GET", path + "/relationships/build").get("data"):
+        print("An existing selection appeared; retained.")
+        return True
+    api.request("PATCH", path + "/relationships/build", {"data":{"type":"builds","id":valid[0]["id"]}})
+    if (api.request("GET", path + "/relationships/build").get("data") or {}).get("id") != valid[0]["id"]:
+        raise RuntimeError("Selected build read-back mismatch")
+    print("Selected processed build:", valid[0]["attributes"].get("version"), flush=True)
+    return True
+
+
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["validate", "preview", "apply"])
+    parser.add_argument("mode", choices=["validate", "preview", "apply", "attach"])
     parser.add_argument("--file", type=Path, default=META_PATH)
+    parser.add_argument("--wait-minutes", type=int, default=0)
     args = parser.parse_args()
     config = validate(json.loads(args.file.read_text(encoding="utf-8")))
     if args.mode == "validate":
@@ -382,6 +406,16 @@ def main():
         key.chmod(0o600)
         api = Apple(issuer, key_id, key)
         resolve_app(api, config)
+        if args.mode == "attach":
+            if not 0 <= args.wait_minutes <= 60:
+                raise ValueError("Wait minutes must be 0–60")
+            until = time.monotonic() + args.wait_minutes * 60
+            while True:
+                if attach_build(api, config):
+                    return
+                if time.monotonic() >= until:
+                    raise RuntimeError("No eligible processed build; rerun metadata after Apple processing.")
+                time.sleep(60)
         sync(api, config, apply=args.mode == "apply")
         if args.mode == "apply":
             problems = []
