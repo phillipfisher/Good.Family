@@ -28,6 +28,16 @@ def missing_ok(api, path):
 def free_price(api, config):
     root = "/v1/apps/" + listing.APP_ID
     schedule = missing_ok(api, root + "/appPriceSchedule")
+    # Apple may return a placeholder schedule with no configured base territory
+    # and a 404 on manualPrices. Treat only that confirmed empty case as absent.
+    if schedule:
+        path = listing.resource_path(schedule)
+        manual = missing_ok(api, path + "/manualPrices?limit=1")
+        if not manual:
+            base = missing_ok(api, path + "/baseTerritory")
+            if base:
+                raise ValueError("Price schedule has a base territory but no readable manual prices; no overwrite")
+            schedule = None
     # Never overwrite an existing price schedule. Initial free price only.
     if not schedule:
         versions = api.list(root + "/appStoreVersions", **{"filter[platform]":"IOS"})

@@ -1,5 +1,5 @@
 # Single-use owner-authorized readiness check, never submit or release.
-name: Good Family 1.0.0 commerce readiness
+name: Good Family 1.0.0 free price readiness
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   readiness:
-    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Check Good Family 1.0.0 price and distribution readiness'
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Initialize missing Good Family free price and confirm readiness'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
