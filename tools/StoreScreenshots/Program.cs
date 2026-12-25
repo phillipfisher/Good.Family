@@ -30,7 +30,7 @@ static async Task SeedAsync(string path)
     static WeeklyAllowance Minutes(int weekday, int weekend) => new(TimeSpan.FromMinutes(weekday), TimeSpan.FromMinutes(weekend));
     var open = new Dictionary<string, GamePolicy>();
     await store.CreateProfileAsync(new ProfileEdit("Maya", AvatarKind.Illustration, "panda", "0000", AutoLockDelay.FiveMinutes, Minutes(60, 120),
-        new Dictionary<string, GamePolicy> { ["good-pixel"] = new(false, Minutes(30, 60)) }));
+        new Dictionary<string, GamePolicy> { ["good-pixel"] = new(false, Minutes(30, 60)), ["good-gulp"] = new(true, WeeklyAllowance.Unlimited) }));
     await store.CreateProfileAsync(new ProfileEdit("Leo", AvatarKind.Illustration, "rocket", null, AutoLockDelay.FiveMinutes, Minutes(45, 90), open));
     await store.CreateProfileAsync(new ProfileEdit("Mom", AvatarKind.Illustration, "sunflower", "0000", AutoLockDelay.OneMinute, WeeklyAllowance.Unlimited, open));
     await store.CreateProfileAsync(new ProfileEdit("Grandpa", AvatarKind.Illustration, "owl", null, AutoLockDelay.Never, WeeklyAllowance.Unlimited, open));

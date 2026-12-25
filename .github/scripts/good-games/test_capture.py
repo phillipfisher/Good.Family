@@ -32,6 +32,11 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(listed, re.findall(r'self\.shoot\("([^"]+)"', Path(capture.__file__).read_text(encoding="utf-8")))
         self.assertTrue(1 <= len(listed) <= 10)
 
+    def test_headlines_fit_on_one_line(self):
+        # The Mac's system font is wider than the ones here: 28 characters were already too many on an iPhone.
+        for s in json.loads((ROOT / capture.LIST).read_text(encoding="utf-8"))["screens"]:
+            self.assertLessEqual(len(s["headline"]), 26, s["headline"])
+
     def test_seed_and_render(self):
         tool = ["dotnet", "run", "--project", str(ROOT / "tools/StoreScreenshots"), "--"]
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
